@@ -358,6 +358,27 @@ export const projects: Project[] = [
     techStack: ['Python', 'pandas', 'scikit-learn', 'React', 'TypeScript', 'deck.gl', 'GitHub Actions'],
     impact: 'Shows where complaints concentrate and what goes with them, and how far each model can be trusted.',
   },
+  {
+    // closed source on purpose: no demoUrl, so nothing claims a repo you can open
+    id: 'liner-notes',
+    title: 'liner notes',
+    subtitle: 'Ten years of listening, told so the claims can be checked',
+    blurb: 'A decade of my Spotify history as a story you tap through. Drop your own export and it is read in your browser, never uploaded.',
+    description: 'A personal project. My extended streaming history is cleaned on my own machine, summed to months or coarser, and published as a static site: one record for each year and several that cut across them. A second implementation in JavaScript runs the measures on a visitor\'s own Spotify or ListenBrainz export in the browser. Genres and countries come from MusicBrainz and cover only part of the listening, and the methods page says how much. The source is private.',
+    tags: ['Data', 'DuckDB', 'Python', 'React', 'Browser-only'],
+    category: 'data',
+    pageUrl: 'https://liner-notes-307.pages.dev/',
+    featured: false,
+    keyFeatures: [
+      'Plays from two devices at once are counted once',
+      'Many of the written claims in the notes are checked by tests against the data',
+      'Eras are found by change-point search and kept where the boundary holds across settings',
+      'Two listeners can compare top artists through a link that carries the summary after the #, so no server holds it',
+      'A methods page lists coverage by year and the places it can be wrong',
+    ],
+    techStack: ['Python', 'DuckDB', 'JavaScript', 'React', 'Vite'],
+    impact: 'Turns a one-number yearly recap into something a person can question.',
+  },
 ]
 
 export const getFeaturedProjects = () => projects.filter(p => p.featured)

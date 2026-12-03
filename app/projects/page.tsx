@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { projects } from '@/lib/projects'
 
 const title = 'Projects | Oren Segal'
-const description = `All ${projects.length} projects, each linked to its public repo.`
+const description = `All ${projects.length} projects, ${projects.filter((p) => p.demoUrl).length} of them with a public repo.`
 
 export const metadata: Metadata = {
   title,

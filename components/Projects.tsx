@@ -40,6 +40,7 @@ const CHECKS = [
 ]
 
 const byId = (id: string) => projects.find((p) => p.id === id)!
+const OPEN = projects.filter((p) => p.demoUrl)
 const RECORDED = projects.filter((p) => p.records?.decisions).map((p) => p.id)
 const LIMITED = projects.filter((p) => p.records?.limitations).map((p) => p.id)
 const inline = 'text-ink underline decoration-accent-dim underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
@@ -53,7 +54,7 @@ export default function Projects() {
           work
         </h2>
         <p className="mt-4 max-w-xl text-lg text-ink-dim">
-          Six projects carry the argument; all {projects.length} are public, with CI in each repo or in sous.
+          Six projects carry the argument; {OPEN.length} are public, with CI in each repo or in sous.
           Each tile opens its build log. The figures on them are copied from each
           repo&apos;s own results, and the push dates are fetched from GitHub when
           the site builds.
@@ -124,7 +125,8 @@ export default function Projects() {
               </span>
             )
           })}
-          . <Link href="/projects/" className={inline}>All {projects.length} projects</Link>. Everything else is at{' '}
+          . Closed source, but live: <Link href="/projects/liner-notes/" className={inline}>liner notes</Link> (ten years of my listening as a story).{' '}
+          <Link href="/projects/" className={inline}>All {projects.length} projects</Link>. Everything else is at{' '}
           <a href="https://github.com/OrenSegal" target="_blank" rel="noopener noreferrer" className={inline}>
             github.com/OrenSegal
           </a>
