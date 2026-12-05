@@ -1,0 +1,29 @@
+name: pr-build
+
+# Build each pull request before it merges. deploy.yml builds only after a
+# push to main, so before this file a broken build reached the live site
+# (PR #27, fixed 23 minutes later by PR #28).
+# `next build` runs ESLint, the type check and the compile. It skips the
+# `prebuild` script, which calls the GitHub API and rewrites lib/project-stats.json.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install next build
