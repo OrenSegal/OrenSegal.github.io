@@ -1,0 +1,11 @@
+# Commands that prove work is done. Source: .github/workflows/deploy.yml
+# (steps "Install dependencies" and "Build"). CI has no test step.
+# .claude/hooks/fast-gates.sh runs each `fast` before git commit and git push.
+# `next build` runs ESLint, the TypeScript check and the webpack compile, the
+# same as CI. `npx next build` skips the npm `prebuild` script, which fetches
+# GitHub stats over the network and can rewrite lib/project-stats.json.
+stacks:
+  web:
+    setup: npm ci
+    fast: npx --no-install next build
+    verify: npm run build
