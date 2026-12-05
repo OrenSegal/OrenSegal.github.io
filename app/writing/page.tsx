@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 
 const title = 'writing'
-const description = 'Write-ups by Oren Segal: an incident-agent benchmark, checks that could not fail, and getting a pricing model adopted at a TV network.'
+const description = 'Write-ups by Oren Segal: an incident-agent benchmark, a label leak in a CI-failure benchmark, checks that could not fail, and getting a pricing model adopted at a TV network.'
 
 export const metadata: Metadata = {
   title: `Writing | Oren Segal`,
@@ -21,6 +21,13 @@ const posts: { href: string; title: string; summary: string; figure?: { value: s
     summary:
       '525 graded runs of rootcause across seven settings. Cost per solved incident varied 25x; pass rates of 77-84% showed no detected difference, though gaps under about 13-19 points would not have been detected.',
     figure: { value: '25x', label: 'spread in cost per solved incident' },
+  },
+  {
+    href: '/writing/commit-count-leak/',
+    title: 'A rule that reads no log scored 75% on my CI triage benchmark',
+    summary:
+      'The commit count leaked the label in a 168-case CI-failure benchmark, because two mining passes counted commits differently. Why, how to check your own benchmark, and what changed in the reporting.',
+    figure: { value: '75%', label: 'held-out raw accuracy of a commit-count rule' },
   },
   {
     href: '/writing/checks-that-could-not-fail/',
