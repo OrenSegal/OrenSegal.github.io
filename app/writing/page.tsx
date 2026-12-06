@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 
 const title = 'writing'
-const description = 'Write-ups by Oren Segal: an incident-agent benchmark, checks that could not fail, and getting a pricing model adopted at a TV network.'
+const description = 'Write-ups by Oren Segal: a benchmark of real CI failures, an incident-agent benchmark, checks that could not fail, and getting a pricing model adopted at a TV network.'
 
 export const metadata: Metadata = {
   title: `Writing | Oren Segal`,
@@ -15,6 +15,13 @@ export const metadata: Metadata = {
 // Each figure is stated in the post it links to. A post whose only number is not a
 // result it can attribute (Reshet's revenue rise had no holdout) gets no figure.
 const posts: { href: string; title: string; summary: string; figure?: { value: string; label: string } }[] = [
+  {
+    href: '/writing/ci-benchmark/',
+    title: 'Did the change break the build?',
+    summary:
+      '168 real failed CI runs from 55 Python repositories, split by repository. On 117 held-out cases a replayed triage ladder reaches 91% balanced accuracy against 97% for Opus 5.5 alone, at an estimated tenth of the cost per solved case. The gap does not survive a Holm correction, and the labels were not reviewed blind.',
+    figure: { value: '91%', label: 'balanced accuracy, replayed ladder, held-out' },
+  },
   {
     href: '/writing/rootcause-benchmark/',
     title: "The benchmark that didn't pick a winner",
