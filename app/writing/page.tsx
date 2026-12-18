@@ -32,7 +32,7 @@ const posts: { href: string; title: string; summary: string; figure?: { value: s
     href: '/writing/reshet-pricing-model/',
     title: 'Getting a pricing model adopted at Reshet 13',
     summary:
-      'A regression that found underpriced primetime ad slots, and the work with the commercial team until they set prices from it.',
+      'An ad-pricing regression that optimized commercial breaks for rating, and the work with the commercial team until they set prices from it.',
   },
 ]
 

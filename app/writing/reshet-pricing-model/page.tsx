@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 
 const title = 'Getting a pricing model adopted at Reshet 13'
 const description =
-  'At an Israeli TV network I built a regression that found underpriced primetime ad slots, then worked with the commercial team until they set prices from it. How the model was built, and what the team changed in it.'
+  'At an Israeli TV network I built an ad-pricing regression with the commercial team that optimized commercial breaks for rating, accounting for the drop in viewership during the breaks, then worked with them until they set prices from it. How the model was built, and what the team changed in it.'
 
 export const metadata: Metadata = {
   title: `${title} | Oren Segal`,
@@ -17,13 +17,13 @@ const sections: { heading: string; paragraphs: string[] }[] = [
   {
     heading: 'The problem',
     paragraphs: [
-      'Reshet 13\'s commercial team priced primetime ad slots with legacy heuristics. Nobody had a systematic way to tell which slots were priced below what demand would support.',
+      'Reshet 13\'s commercial team placed and priced ads with legacy heuristics. Viewership drops during commercial breaks, so where an ad sat in a break changed what it was worth, and there was no systematic way to account for that.',
     ],
   },
   {
     heading: 'What I built',
     paragraphs: [
-      'A regression model that flagged underpriced primetime slots. The model was the smaller part of the job. The team owned revenue and had their own market knowledge, so I checked the model\'s output against it with them, then turned the result into a pricing model they could use without reading the regression.',
+      'A regression model that optimized commercial breaks for rating, accounting for the drop in viewership during the breaks. The model was the smaller part of the job. The team owned revenue and had their own market knowledge, so I checked the model\'s output against it with them, then turned the result into a pricing model they could use without reading the regression.',
     ],
   },
   {
