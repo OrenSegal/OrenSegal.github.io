@@ -40,7 +40,7 @@ const sections: { heading: string; paragraphs: string[] }[] = [
   {
     heading: 'What happened',
     paragraphs: [
-      'The new pricing model went live in FY2022. Gross ad revenue that year finished 17% above FY2021. That is a before-and-after number with no holdout and no counterfactual, so it cannot separate the model from everything else that changed that year, and it does not show how much of the rise, if any, the model caused. What I can say is narrower: the team adopted the prices and rarely overrode them.',
+      'The new pricing model went live in FY2022. Per-ad revenue that year finished 17% above FY2021. That is a before-and-after number with no holdout and no counterfactual, so it cannot separate the model from everything else that changed that year, and it does not show how much of the rise, if any, the model caused. What I can say is narrower: the team adopted the prices and rarely overrode them.',
     ],
   },
   {
