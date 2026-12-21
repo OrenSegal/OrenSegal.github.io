@@ -16,7 +16,10 @@ export default function Contact() {
           contact
         </h2>
         <p className="mt-4 max-w-xl text-lg text-ink-dim">
-          Email is the fastest way to reach me. Happy to talk shop about evals, gateways, or anything to do with kitchens.
+          Email is the fastest way to reach me, for a full-time role or contract
+          work. The contract work I take is daily reporting and forecasts for a
+          business that runs on spreadsheets, and testing an AI agent before you
+          rely on it.
         </p>
 
         <div className="mt-10 grid grid-cols-2 gap-2 md:grid-cols-4">
