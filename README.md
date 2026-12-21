@@ -1,8 +1,8 @@
 # orensegal.github.io
 
 Oren Segal's portfolio: a Next.js site, statically exported to GitHub Pages,
-that links each AI agent and eval project to its public repo and writes up the
-rootcause benchmark.
+that links each project to its public repo and writes up the rootcause
+benchmark.
 
 Live at [orensegal.github.io](https://orensegal.github.io).
 

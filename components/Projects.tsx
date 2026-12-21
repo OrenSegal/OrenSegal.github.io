@@ -16,9 +16,12 @@ export const CATEGORIES: { id: Project['category']; label: string }[] = [
 // The wall shows the work that carries the thesis. The rest stays public and
 // reachable: the sous parts ship from the sous marketplace, and the others are
 // listed below the wall by name.
-const WALL = ['rootcause', 'sous', 'litmus', 'cited', 'llm-gateway-kit', 'signal-scout']
+const WALL = [
+  'ny-noise', 'nyc-congestion-pricing-dbt', 'nyc-business-survival',
+  'rootcause', 'sous', 'litmus', 'cited', 'llm-gateway-kit', 'signal-scout',
+]
 const SOUS_PARTS = ['scoped', 'deuce', 'blast-shield']
-const MORE = ['ny-noise', 'rag-generation', 'architecture-lint', 'signal-skills']
+const MORE = ['ab-test-dbt', 'rag-generation', 'architecture-lint', 'signal-skills']
 
 // Wording follows the profile README's "Pull requests where a check proved less than it claimed".
 const CHECKS = [
@@ -54,7 +57,7 @@ export default function Projects() {
           work
         </h2>
         <p className="mt-4 max-w-xl text-lg text-ink-dim">
-          Six projects carry the argument; {OPEN.length} are public, with CI in each repo or in sous.
+          Nine projects carry the argument; {OPEN.length} are public.
           Each tile opens its build log. The figures on them are copied from each
           repo&apos;s own results, and the push dates are fetched from GitHub when
           the site builds.
