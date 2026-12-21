@@ -386,18 +386,18 @@ export const projects: Project[] = [
     title: 'game gate test',
     subtitle: 'Reading out a public A/B test',
     blurb: 'Should a mobile game move its first gate from level 30 to level 40? In a public dataset of 90,189 players, fewer came back a week later with the later gate (18.2% against 19.0%), so I would keep it at 30.',
-    description: 'A readout of a public teaching dataset, written the way I would hand it to a product team. The metrics were set before looking at results: seven-day return first, one-day return second, and rounds played as the guardrail. The two groups were not split exactly evenly, which should not happen by chance at this size, so the readout says to explain that before acting on it.',
+    description: 'A readout of a public teaching dataset, written the way I would hand it to a product team. The metrics were chosen on product grounds: seven-day return first, one-day return second, and rounds played as the guardrail. The two groups were not split exactly evenly, which should not happen by chance at this size, so the readout says to explain that before acting on it.',
     tags: ['dbt', 'DuckDB', 'SQL', 'Python', 'Experiment readout'],
     category: 'data',
     demoUrl: 'https://github.com/OrenSegal/ab-test-dbt',
-    // no ciWorkflow: main has no workflow file, so a badge would be broken
+    ciWorkflow: 'ci.yml',
     featured: false,
     keyFeatures: [
       'Checks the group split and the smallest difference the sample could detect before reading the result',
       'One player logged 49,854 rounds, so the guardrail uses a median and a capped mean',
       'Tests check that no players are lost between the raw file and the summary',
     ],
-    techStack: ['dbt', 'DuckDB', 'SQL', 'Python'],
+    techStack: ['dbt', 'DuckDB', 'SQL', 'Python', 'GitHub Actions'],
     impact: 'Recommends keeping the gate at level 30, and says what to fix before running the test again.',
   },
   {
