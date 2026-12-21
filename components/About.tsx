@@ -89,9 +89,11 @@ export default function About() {
                 same file.
               </p>
               <p>
-                Before this I spent five years as a Senior Data Analyst at Reshet
-                13, an Israeli TV network, building the audience analytics system
-                and the forecasting and pricing models the business ran on.{' '}
+                Before this I spent five years at Reshet 13, a national TV
+                network, most of them as Senior Data Analyst. I built the
+                ad-pricing regression with the commercial team, and the
+                forecasting model behind content acquisition and greenlight
+                decisions.{' '}
                 <Link href="/writing/reshet-pricing-model/" className={link}>
                   How I got a pricing model adopted there
                 </Link>
