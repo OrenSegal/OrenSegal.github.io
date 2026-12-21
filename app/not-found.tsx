@@ -10,8 +10,8 @@ const action = 'text-sm font-medium lowercase text-ink transition-colors hover:t
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-screen flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6">
-      <div className="mx-auto w-full max-w-6xl">
+    <section className="flex min-h-screen flex-col justify-center overflow-hidden pt-16">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <p className="font-mono text-xs tabular text-ink-faint">404</p>
         <h1 className="mt-4 font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink text-[16vw] sm:text-8xl">
           not found

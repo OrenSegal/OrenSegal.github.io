@@ -10,8 +10,8 @@ const channels = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="px-4 pb-24 pt-24 sm:px-6 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="contact" className="pb-24 pt-24 sm:pt-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-[16vw] font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink sm:text-8xl">
           contact
         </h2>

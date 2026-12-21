@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function ProjectsIndex() {
   return (
-    <div className="min-h-screen px-4 pb-20 pt-24 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+    <div className="min-h-screen pb-20 pt-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Link
           href="/#work"
           className="group mb-10 inline-flex items-center gap-2 text-sm text-ink-dim transition-colors hover:text-accent"
