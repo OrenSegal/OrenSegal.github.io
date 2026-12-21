@@ -123,7 +123,7 @@ export const projects: Project[] = [
     records: { decisions: `${GH}/cited/blob/main/docs/decisions.md`, limitations: `${GH}/cited#limitations` },
     title: 'cited',
     subtitle: 'Checks cited claims against their sources',
-    blurb: "Fetches every page an LLM cites and flags claims whose words, numbers or names it can't find there, before anything is published. On its own 29-claim benchmark it caught 10 of 15 unsupported claims; swapped words still get through.",
+    blurb: "Fetches every page an LLM cites and flags claims whose words, numbers or names it can't find there, before anything is published. On its own 29-claim benchmark it caught 11 of 15 unsupported claims and also flagged 6 of 14 supported ones; swapped words still get through.",
     description: 'A citation-checking gate for anything an LLM writes with citations: fetches every cited page and flags any claim whose words, numbers or names it cannot find there, so a reviewer looks at those before anything is published. It checks that a claim is on the page, not that the page is true.',
     tags: ['AI Reliability', 'Citation Checking', 'Python'],
     category: 'ai-infra',
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     featured: true,
     keyFeatures: [
       'Re-fetches every source an LLM cites and checks that the claim\'s key words, numbers and names appear in it',
-      'Flags unsupported citations for a person to confirm or cut. On its own benchmark (29 claims about one page, labelled by me) it flagged 10 of 15 unsupported claims: recall 0.67, 95% interval 0.41-0.90, precision 0.67 (0.42-0.91)',
+      'Flags unsupported citations for a person to confirm or cut. On its own benchmark (29 claims about one page, labelled by me) it flagged 11 of 15 unsupported claims and 6 of 14 supported ones: recall 0.73, 95% interval 0.50-0.94, precision 0.65 (0.41-0.88)',
       'Runs before publication, not as an audit afterwards',
     ],
     techStack: ['Python'],
