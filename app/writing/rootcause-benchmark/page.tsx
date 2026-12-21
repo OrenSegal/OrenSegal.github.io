@@ -140,7 +140,7 @@ export default function RootcauseBenchmarkPage() {
               decision records
             </a>{' '}
             behind the design, and the full tables, per-scenario grades and every diagnosis:{' '}
-            <a href={`${REPO}#results`} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <a href={`${REPO}#what-the-incident-evals-found`} target="_blank" rel="noopener noreferrer" className={linkClass}>
               README results
             </a>{' '}
             and{' '}
