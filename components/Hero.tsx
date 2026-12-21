@@ -16,18 +16,19 @@ export default function Hero() {
           <p className="max-w-xl text-lg leading-relaxed text-ink-dim sm:text-xl">
             I build LLM products in Python, TypeScript and Swift, and the evals
             that show whether they work. Founder of Shelfie. Before that, five
-            years as a senior data analyst at Reshet 13, building its
-            forecasting and pricing models.
+            years at Reshet 13, a national TV network, most of them as senior
+            data analyst, building its forecasting and ad-pricing models.
           </p>
           <nav aria-label="primary" className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="/writing/rootcause-benchmark/" className={action}>read the benchmark</a>
+            <a href="/writing/reshet-pricing-model/" className={action}>read the pricing case</a>
             <a href="/resume.pdf" className={action}>resume</a>
             <a href="https://github.com/OrenSegal" target="_blank" rel="noopener noreferrer" className={action}>github</a>
           </nav>
         </div>
 
         <p className="mt-6 font-mono text-xs text-ink-faint">
-          open to applied ai engineer and forward deployed engineer roles · new york or remote · us permanent resident, no sponsorship needed
+          open to applied ai, forward deployed and data science roles, full-time or contract · new york or remote · us permanent resident, no sponsorship needed
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-2 sm:mt-14 md:grid-cols-2">
