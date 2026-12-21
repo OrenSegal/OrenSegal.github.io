@@ -18,7 +18,8 @@ export const CATEGORIES: { id: Project['category']; label: string }[] = [
 // listed below the wall by name.
 const WALL = ['rootcause', 'sous', 'litmus', 'cited', 'llm-gateway-kit', 'signal-scout']
 const SOUS_PARTS = ['scoped', 'deuce', 'blast-shield']
-const MORE = ['ny-noise', 'rag-generation', 'architecture-lint', 'signal-skills']
+const DATA = ['ny-noise', 'nyc-congestion-pricing-dbt', 'ab-test-dbt', 'nyc-business-survival']
+const MORE = ['rag-generation', 'architecture-lint', 'signal-skills']
 
 // Wording follows the profile README's "Pull requests where a check proved less than it claimed".
 const CHECKS = [
@@ -70,6 +71,34 @@ export default function Projects() {
             />
           ))}
         </div>
+
+        <h3 className="mt-14 text-2xl font-light lowercase leading-none tracking-[-0.03em] text-ink sm:text-3xl">
+          pricing, forecasting and experiments
+        </h3>
+        <p className="mt-2 max-w-xl text-sm text-ink-dim">
+          One pricing model that a commercial team set prices from, and four studies on public data.
+        </p>
+        <ul className="mt-5 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
+          <li className="md:col-span-2 lg:col-span-4">
+            <Link href="/writing/reshet-pricing-model/" className="tile flex h-full flex-col bg-panel-face p-4 sm:p-6">
+              <p className="tile-title text-2xl font-light leading-tight tracking-[-0.03em] text-ink sm:text-3xl">
+                getting a pricing model adopted at a tv network
+              </p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-dim sm:text-base">
+                Reshet 13 placed and priced its ads by rule of thumb. I built the regression with the commercial team and
+                worked with them until they set prices from it.
+              </p>
+            </Link>
+          </li>
+          {DATA.map(byId).map((p) => (
+            <li key={p.id}>
+              <Link href={`/projects/${p.id}/`} className="tile flex h-full flex-col bg-panel-face p-4 sm:p-5">
+                <p className="tile-title text-xl font-medium lowercase leading-tight text-ink">{p.title}</p>
+                <p className="mt-2 text-sm leading-snug text-ink-dim">{p.blurb}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         <h3 className="mt-14 text-2xl font-light lowercase leading-none tracking-[-0.03em] text-ink sm:text-3xl">
           checks that proved less than they claimed

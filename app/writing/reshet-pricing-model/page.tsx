@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 
 const title = 'Getting a pricing model adopted at Reshet 13'
 const description =
-  'At an Israeli TV network I built an ad-pricing regression with the commercial team that optimized commercial breaks for rating, accounting for the drop in viewership during the breaks, then worked with them until they set prices from it. How the model was built, and what the team changed in it.'
+  'At a national TV network I built an ad-pricing regression with the commercial team that optimized commercial breaks for rating, accounting for the drop in viewership during the breaks, then worked with them until they set prices from it. How the model was built, and what the team changed in it.'
 
 export const metadata: Metadata = {
   title: `${title} | Oren Segal`,

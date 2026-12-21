@@ -29,6 +29,9 @@ const PROJECT_REPOS = [
   'blast-shield',
   'deuce',
   'ny-noise',
+  'nyc-congestion-pricing-dbt',
+  'ab-test-dbt',
+  'nyc-business-survival',
 ]
 
 async function fetchRepoData() {
