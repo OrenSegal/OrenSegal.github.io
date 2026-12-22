@@ -24,34 +24,8 @@
         "label": "The 117 real builds",
         "href": "https://github.com/OrenSegal/rootcause/blob/main/docs/ci-benchmark.md"
       }
-    ]
-  },
-  {
-    "id": "litmus",
-    "project": "litmus",
-    "topic": "Can the evals fail",
-    "name": "litmus",
-    "question": "My agent's eval suite was green. I broke the agent's instructions 12 ways, one at a time, and ran the suite against each broken copy. How many did it catch?",
-    "choices": [
-      "None",
-      "4",
-      "9",
-      "All 12"
     ],
-    "correct": 0,
-    "headline": "None of the 12",
-    "answer": "Eleven broken copies passed and one would not start. No scenario depended on any single instruction, so the suite could not catch a regression in one. litmus, my mutation tester for eval suites, runs this check.",
-    "limit": "One run per broken copy. A second suite, built to fix this, caught 2 of 14.",
-    "links": [
-      {
-        "label": "How litmus works",
-        "href": "/projects/litmus/"
-      },
-      {
-        "label": "The 12 results",
-        "href": "https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md"
-      }
-    ]
+    "theme": "ai"
   },
   {
     "id": "orchestrator",
@@ -78,7 +52,36 @@
         "label": "The result tables",
         "href": "https://github.com/OrenSegal/rootcause/blob/main/docs/results.md"
       }
-    ]
+    ],
+    "theme": "ai"
+  },
+  {
+    "id": "litmus",
+    "project": "litmus",
+    "topic": "Can the evals fail",
+    "name": "litmus",
+    "question": "My agent's eval suite was green. I broke the agent's instructions 12 ways, one at a time, and ran the suite against each broken copy. How many did it catch?",
+    "choices": [
+      "None",
+      "4",
+      "9",
+      "All 12"
+    ],
+    "correct": 0,
+    "headline": "None of the 12",
+    "answer": "Eleven broken copies passed and one would not start. No scenario depended on any single instruction, so the suite could not catch a regression in one. litmus, my mutation tester for eval suites, runs this check.",
+    "limit": "One run per broken copy. A second suite, built to fix this, caught 2 of 14.",
+    "links": [
+      {
+        "label": "How litmus works",
+        "href": "/projects/litmus/"
+      },
+      {
+        "label": "The 12 results",
+        "href": "https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md"
+      }
+    ],
+    "theme": "evals"
   },
   {
     "id": "reshet",
@@ -100,7 +103,8 @@
         "label": "Read the pricing case",
         "href": "/writing/reshet-pricing-model/"
       }
-    ]
+    ],
+    "theme": "data"
   },
   {
     "id": "kashcash",
@@ -121,30 +125,33 @@
         "label": "Resume",
         "href": "/resume.pdf"
       }
-    ]
+    ],
+    "theme": "data"
   },
   {
-    "id": "toll",
-    "project": "nyc-congestion-pricing-dbt",
-    "topic": "Did it work",
-    "name": "toll zone",
-    "question": "After New York's congestion toll began, taxi, Uber and Lyft trips inside the zone sped up about 3.5% against the rest of the city. Would you credit the toll?",
+    "id": "gateway",
+    "project": "llm-gateway-kit",
+    "theme": "code",
+    "topic": "A spend cap under load",
+    "name": "LLM Gateway Kit",
+    "question": "The first release of my Swift gateway had a daily spend cap and a passing test suite. It checked the total spent, made the call, then recorded the cost. Ten calls at $0.01 each start together against a $0.05 cap. Where does the day end?",
     "choices": [
-      "Yes, credit the toll",
-      "Not on this evidence"
+      "$0.05, the cap held",
+      "$0.06, one slipped past",
+      "$0.10, all ten passed"
     ],
-    "correct": 1,
-    "headline": "Not on this evidence",
-    "answer": "The year before, with no toll, the same comparison moved 1.8%. My rule, written before I looked at the result: if the year with no toll moves more than half as much, do not credit the toll.",
-    "limit": "One treated area and one comparison year is a thin yardstick.",
+    "correct": 2,
+    "headline": "$0.10. All ten passed.",
+    "answer": "Every call read $0.00 spent and passed the check before any of them recorded a cost. The tests ran calls one at a time, so they stayed green. An audit found the race, not a user. I disclosed it in the next release and fixed it in the one after: a call now holds its estimate against the cap in one atomic step before it goes out.",
+    "limit": "The hold is an estimate, so a call that costs more than it reserved can still take spend past the cap by that difference. Holds are atomic only inside one store. The kit has not run against a real provider.",
     "links": [
       {
-        "label": "How it was tested",
-        "href": "/projects/nyc-congestion-pricing-dbt/"
+        "label": "The decision record",
+        "href": "https://github.com/OrenSegal/llm-gateway-kit/blob/main/docs/decisions.md"
       },
       {
-        "label": "The plan, written first",
-        "href": "https://github.com/OrenSegal/nyc-congestion-pricing-dbt/blob/main/ANALYSIS_PLAN.md"
+        "label": "Limitations",
+        "href": "https://github.com/OrenSegal/llm-gateway-kit#limitations"
       }
     ]
   }

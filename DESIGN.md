@@ -1,6 +1,6 @@
 ---
 name: Oren Segal Portfolio
-description: Six questions from Oren's work. The visitor registers a call, the card unseals what was measured, and the visitor's own record is graded with a range against chance. Condensed grotesque on cool grey, one blue for what was measured, one yellow for the visitor.
+description: Six questions from Oren's work, sorted into four kinds: AI, evals, data and full stack. The visitor registers a call, the card unseals the answer in the form that kind of work produces (a diagram, a run report, a chart, the code), and the visitor's own record is graded with a range against chance. Condensed grotesque on cool grey, one blue for what was measured, one yellow for the visitor.
 colors:
   paper: "#f3f4f6"
   raised: "#ffffff"
@@ -39,12 +39,16 @@ typography:
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontStretch: "80%"
-    fontSize: "0.6875rem"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
-    letterSpacing: "0.06em"
+  mono:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontStretch: "80%"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.5
 spacing:
   gutter: "20px"
   gutter-lg: "32px"
@@ -56,18 +60,29 @@ spacing:
 
 ## The idea
 
-Oren's work is settling decisions with a measurement: which model, whether the evals can fail, one agent or several, a rule or a model, whether the toll worked. The home page asks the visitor the same six questions. They register a call, the card unseals what was measured, the figure behind it and where the measurement stops. Then the page grades the visitor the way Oren grades a model: a rate, its 95% range, and chance as the baseline. Six calls are rarely enough to clear chance, and the page says so. A small sample that proves little is the argument for evals, and the visitor makes it with their own record.
+Oren's work is settling decisions with a measurement: which model, one agent or several, whether the evals can fail, a rule or a model, whether a spend cap holds under load. The home page asks the visitor the same six questions. They register a call, the card unseals what was found, the evidence behind it and where the finding stops. Then the page grades the visitor the way Oren grades a model: a rate, its 95% range, and chance as the baseline. Six calls are rarely enough to clear chance, and the page says so. A small sample that proves little is the argument for evals, and the visitor makes it with their own record.
 
-The first version of this system (2026-12-22, morning) set it in a serif on warm cream paper. That look reads as a default, so it is retired along with the color bars it replaced.
+## The four kinds of work
+
+The work sorts into four kinds, and each one shows its evidence in the form that kind of work produces. Type, color and interaction stay one system. Only the form of the evidence changes, so the themes read as four desks in one office and not four websites.
+
+| Kind | Sign | Its evidence is | On the home page |
+|---|---|---|---|
+| **AI** | three joined nodes | a diagram of the system that ran, with its cost beside it | the model cascade, one agent against an orchestrator |
+| **Evals** | a ticked box | the run report, row by row, in mono | litmus's 12 broken copies |
+| **Data** | three bars on a baseline | a chart with an axis | Reshet's revenue per ad, KashCash's back-test |
+| **Full stack** | angle brackets | the code and the test that holds it, with the files' own line numbers and a link to those lines | the gateway's spend-cap race |
+
+`lib/themes.ts` holds the four and maps every project to one (`ai-agents` to AI, `evals` to Evals, `data` to Data, `ai-infra` and `dev-tools` to Full stack). The calls, the first screen's index, the open-source list, the projects page, the writing rows and search all group by it. The signs are four authored 16px drawings in `components/ThemeGlyph.tsx`, one stroke weight, square caps.
 
 ## Symbols
 
 Each one stands for something in the work. None is decoration.
 
 1. **The mark: an estimate with its range.** A dot on a line between two end caps. It is the logo in the bar, the favicon, the line under "trust" in the first headline, and the figure that grades the visitor. Every number Oren publishes comes with one.
-2. **The seal.** A hatched strip closes each answer until a call is registered, and the card then stamps the time: "Registered 14:32:07". This is pre-registration. The rule goes on paper before the result does.
-3. **The record.** Six squares. Blue means the visitor called what was measured, yellow means they did not, hatched means they opened the answer without calling it, which counts for nothing.
-4. **Graph paper.** A dot grid behind the first screen only, fading out by the first section.
+2. **The seal.** A hatched strip closes each answer until a call is registered, and the card then stamps the time: "registered 14:32:07". This is pre-registration. The rule goes on paper before the result does.
+3. **The record.** Six squares, spaced by kind of work. Blue means the visitor called what was measured, yellow means they did not, hatched means they opened the answer without calling it, which counts for nothing.
+4. **The four signs** above, one per kind of work.
 5. **The empty range.** The 404 page draws the mark with no dot: n = 0, nothing measured.
 
 ## Rules
@@ -75,47 +90,51 @@ Each one stands for something in the work. None is decoration.
 1. **The answer is always on the page.** The exported HTML holds every answer and its limit, so a reader without JavaScript and a crawler get all six. Only a script seals them. `scripts/check-calls.mjs` runs after every build and fails it if one is missing.
 2. **The outcome leads and the limit follows.** Headline, one or two sentences, then the limit in grey with its label. A limit is never dropped.
 3. **Every choice is plausible.** No joke options. The measured choice sits in a different position from card to card.
-4. **Blue (`accent`) means measured.** The measured choice, the bar or band the call is about, the dot in the mark, links on hover and focus. Nothing decorative is blue.
+4. **Blue (`accent`) means measured.** The measured choice, the bar or band the call is about, the dot in the mark, the highlighted lines in a code excerpt, links on hover and focus. Nothing decorative is blue.
 5. **Yellow (`mark`) means the visitor.** Their call when it missed, and text selection. Nothing else.
-6. **A figure plots what is published.** Where only a ratio is public, the figure says what it is set against. Every value is also printed as text.
+6. **Evidence is the published thing.** A chart plots published numbers, and where only a ratio is public it says what it is set against. A run report repeats the repo's own rows. Code is copied line for line from a named commit, keeps the file's line numbers and links to those lines. Every value is also printed as text.
 7. **The visitor's grade is computed, not written.** The range is a Wilson interval on their calls. Chance is the mean of one over the number of choices on the calls they made. The sentence under it follows from the two.
 8. **Shelfie's measurements are held back** until the app is finished. The role and what was built stay; figures do not. `check-calls.mjs` fails the build if a Shelfie call returns before its `HELD` list is emptied.
+9. **Mono is for code and measurement.** Code, file paths, a run report, a timestamp, a tick on a scale. Words that are only labels are set in the sans.
 
 ## Layout
 
 - **Bar** (`components/Nav.tsx`): the mark and name, five section links, search, theme switch, resume. Sticky on every page. The link for the section being read is underlined in blue. Search opens with Cmd+K, Ctrl+K or `/`.
-- **First screen**: the positioning sentence on the left, four checkable facts on the right. None of the four is an answer to a call.
-- **Calls**: the visitor's record stays in view in the left margin on a wide screen, and as a bar pinned to the bottom on a small one. Each call is a raised panel with a heavy top rule, like a form.
-- **Sections**: a hairline above, a numbered mono label in the left margin, the content in the main column. Lists are ruled rows, not cards. Only the six calls sit on raised panels, because they are the only things to press.
-- **Inner pages**: the same bar, column and type. A project with a figure shows it in a raised panel beside its header.
+- **First screen**: the positioning sentence on the left with the name in the paragraph under it. On the right, the four kinds of work as an index: sign, name, one line, and how many calls and projects sit under it. Each row jumps to that kind's calls.
+- **Calls**: grouped under a heavy rule and a heading per kind of work. The visitor's record stays in view in the left margin on a wide screen, and as a bar pinned to the bottom on a small one. Each call is a raised panel. The full-stack call runs its code at full width under the text; the other three put the evidence beside it.
+- **Sections**: a hairline above, the title in the left margin where it stays in view, the content in the main column. No section numbers and no small label above a heading. Lists are ruled rows, not cards. Only the six calls sit on raised panels, because they are the only things to press.
+- **Toolkit**: each entry is the path it opens in its repo, in mono, because it is a file.
+- **Inner pages**: the same bar, column and type. A project's breadcrumb carries its kind and sign. A project with a figure shows it in a raised panel beside its header.
 
 ## Type
 
-Bricolage Grotesque, narrowed on its width axis, for headlines, questions and large figures. Hanken Grotesk for anything read at length. Martian Mono, narrowed, uppercase and tracked, for labels: section numbers, dates, units, stamps. All three are self-hosted. Numbers that change use tabular numerals.
+Bricolage Grotesque, narrowed on its width axis, for headlines, questions and large figures. Hanken Grotesk for anything read at length and for labels. Martian Mono, narrowed, under rule 9. All three are self-hosted. Numbers that change use tabular numerals. Nothing is set in capitals.
 
 ## Color
 
-Cool grey ground, white panels, near-black ink. Light is the default and follows the system setting; the switch in the bar overrides it and is remembered. Dark is its own set of steps in `app/globals.css`, not an inversion. Body text is `ink` or `ink2`, never the accent.
+Cool grey ground, white panels, near-black ink. Light is the default and follows the system setting; the switch in the bar overrides it and is remembered. Dark is its own set of steps in `app/globals.css`, not an inversion. Body text is `ink` or `ink2`, never the accent. The caret and scrollbar take their colors from the same tokens.
 
 ## Motion
 
 Every motion answers a press or marks a state change. Nothing loops and nothing moves on scroll.
 
-- **One curve.** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for everything that enters or opens. Nothing eases in, nothing bounces.
-- **A press.** Buttons and choices scale to 0.97 while held.
-- **A call opening**, in order: the seal folds and the panel grows (0.45s), the label, headline, answer, limit and links rise 10px out of a 4px blur, 70ms apart, then the bars draw from the left, 90ms apart.
-- **The record.** A square pops in from 60%. The dot and band slide to the new rate and range.
-- **The first headline.** The range under "trust" draws once, then its dot lands.
-- **Search.** The dialog drops 6px from 98% in 0.18s, from the top, where it was called from.
+- **Curves.** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for anything that enters or opens. Ease-in-out for something already on screen that moves to a new place. Nothing eases in, nothing bounces.
+- **A press.** Buttons and choices scale to 0.97 while held, over 160ms.
+- **A call opening**, the one authored moment: the seal folds and the panel grows (0.4s), the headline, answer, figure, limit and links rise 8px out of a 4px blur at 0, 50, 70, 90 and 120ms (0.3s each), then the bars are revealed from the left with a clip (0.5s, 60ms apart). Closing takes 0.2s.
+- **The record.** A square fades in from 90%. The dot and band move to the new rate and range with transforms, 0.3s.
+- **The first headline.** The range under "trust" is revealed once, then its dot lands.
+- **Search does not animate.** It opens from the keyboard, often.
 - **Theme.** The new theme wipes out in a circle from the switch, where the browser supports view transitions.
 - **Hover** styles apply only where a pointer can hover.
-- All of it is off under `prefers-reduced-motion`, and the answers still open.
+- **Reduced motion** keeps a short fade where something appeared and drops every movement, wipe and press. The answers still open.
 
 ## Don't
 
-- A seventh call. A new one replaces an old one.
-- An answer without its limit, or a figure without a published source.
+- A seventh call. A new one replaces an old one, and each kind of work keeps at least one.
+- An answer without its limit, or evidence without a published source.
 - A Shelfie figure, until the hold in rule 8 is lifted.
+- A different palette, typeface or card style per kind of work. The form of the evidence is the theme.
+- Mono for words that are not code or measurement, capitals for labels, a small label above a heading, numbered sections, a row of big numbers with captions, a grid or dot pattern as a background.
 - Serif headlines on cream paper, gradients, glass, glows, or a second accent color.
 - Motion that loops, follows the scroll, or plays without a press or a state change behind it.
 - The retired systems: the serif-and-cream first version, color bars, Metro tiles, the Utility Cutaway spines.

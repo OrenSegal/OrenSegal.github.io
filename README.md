@@ -22,7 +22,8 @@ lucide-react icons.
 ```
 app/                    routes (home, 404, /projects, /projects/[id], /writing and its posts)
 components/Calls.tsx    the six calls on the home page: pick an answer, then see what was measured
-components/Figures.tsx  the figure behind each call, with its source
+components/Figures.tsx  the evidence behind each call: a diagram, a run report, a chart or the code
+lib/themes.ts           the four kinds of work (AI, evals, data, full stack) and which project sits where
 components/Nav.tsx      the bar on every page, the search (Cmd+K) and the theme switch
 lib/calls.json          the six questions, their choices, the measured answer and its stated limit
 lib/profile.ts          experience (kept in step with public/resume.pdf), the toolkit and the stack

@@ -100,7 +100,11 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Section numbers, dates, units, tags and the registration stamp, in mono capitals."
+        "purpose": "Breadcrumbs, dates, tags and notes, in the sans. Never capitals."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, file paths, run reports, timestamps and ticks on a scale. Nothing else."
       }
     }
   }

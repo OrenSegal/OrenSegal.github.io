@@ -59,6 +59,11 @@ body {
   color: rgb(var(--ink));
 }
 
+html {
+  caret-color: rgb(var(--accent));
+  scrollbar-color: rgb(var(--neutral)) rgb(var(--paper));
+}
+
 ::selection {
   background: rgb(var(--mark));
   color: rgb(var(--mark-ink));
@@ -90,11 +95,17 @@ body {
     letter-spacing: -0.015em;
   }
 
-  /* Small labels: section numbers, dates, units, stamps. */
+  /* A quiet line of words: a breadcrumb, a date, a note. */
   .label {
+    @apply text-sm leading-normal text-ink2;
+  }
+
+  /* Mono is for code, file paths and measured values (a time, a tick on a scale).
+     Nothing else on the site is set in it. */
+  .mono {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-stretch: 80%;
-    @apply text-[0.6875rem] uppercase leading-normal tracking-[0.06em] text-ink2;
+    @apply text-[0.75rem] leading-normal;
   }
 
   .link {
@@ -103,7 +114,7 @@ body {
 
   .btn {
     @apply inline-flex h-11 items-center gap-2 border border-rule bg-raised px-4 text-base font-medium hover:border-ink;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s var(--ease-out);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
   }
 
   /* A press should feel like one. */
@@ -133,13 +144,6 @@ body {
     @apply display mb-4 text-[1.75rem] leading-tight;
   }
 
-  /* Graph paper, behind the first screen only. */
-  .graph {
-    background-image: radial-gradient(rgb(var(--rule)) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(to bottom, #000 30%, transparent);
-  }
-
   /* Drafting hatch: something is here and not yet open. */
   .hatch {
     background-image: repeating-linear-gradient(-45deg, rgb(var(--rule)) 0 1px, transparent 1px 7px);
@@ -154,12 +158,13 @@ body {
 
 /* ---- The six calls ----
    Without JavaScript every answer is on the page and the choices are not. With it, an
-   answer stays sealed until its card is opened, and then opens in a fixed order: the
-   seal folds, the panel grows, the text rises, the bars draw. */
+   answer stays sealed until its card is opened. Opening is the one authored moment on
+   the site: the seal folds, the panel grows, the text settles out of a blur, the bars
+   draw. Closing is quicker than opening. */
 .call-answer,
 .call-seal {
   display: grid;
-  transition: grid-template-rows 0.45s var(--ease-out), visibility 0s linear 0.45s;
+  transition: grid-template-rows 0.2s var(--ease-out), visibility 0s linear 0.2s;
 }
 
 .call-answer > *,
@@ -195,38 +200,39 @@ html.js .call:not([data-open]) .call-seal {
 }
 
 html.js .call[data-open] .call-answer {
-  transition-delay: 0s;
+  transition: grid-template-rows 0.4s var(--ease-out), visibility 0s;
 }
 
 .choice {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-out);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-out);
+}
+
+/* The visitor's range moves to its new place. On-screen movement eases both ways. */
+.slide {
+  transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
     filter: blur(4px);
   }
 }
 
 @keyframes draw {
   from {
-    transform: scaleX(0);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
 @keyframes pop {
   from {
     opacity: 0;
-    transform: scale(0.6);
-  }
-}
-
-@keyframes palette {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.98);
+    transform: scale(0.9);
   }
 }
 
@@ -237,38 +243,29 @@ html.js .call[data-open] .call-answer {
 }
 
 .call[data-open] .rise {
-  animation: rise 0.5s var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+  animation: rise 0.3s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0ms) + 120ms);
 }
 
 .call[data-open] .bar {
-  transform-origin: left;
-  animation: draw 0.7s var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 320ms);
+  animation: draw 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 280ms);
 }
 
 .pop {
-  animation: pop 0.25s var(--ease-out) both;
+  animation: pop 0.16s var(--ease-out) both;
 }
 
 /* The range under "trust" in the first headline draws once, on load. */
 .trust-line {
-  transform-origin: left;
-  animation: draw 0.7s var(--ease-out) 0.35s both;
+  animation: draw 0.6s var(--ease-out) 0.3s both;
 }
 
 .trust-dot {
-  animation: pop 0.3s var(--ease-out) 0.95s both;
+  animation: pop 0.2s var(--ease-out) 0.8s both;
 }
 
-dialog[open] {
-  transform-origin: top center;
-  animation: palette 0.18s var(--ease-out);
-}
-
-dialog[open]::backdrop {
-  animation: fade 0.18s ease-out;
-}
+/* Search opens from the keyboard, many times a visit, so it does not animate. */
 
 /* The theme switch wipes out from the button, drawn in components/Nav.tsx. */
 ::view-transition-old(root),
@@ -277,16 +274,33 @@ dialog[open]::backdrop {
   mix-blend-mode: normal;
 }
 
+/* Reduced motion keeps the fades that say something changed and drops the movement. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
+  .call-answer,
+  .call-seal,
+  html.js .call[data-open] .call-answer,
+  .slide {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .call[data-open] .rise,
+  .pop,
+  .trust-dot {
+    animation: fade 0.2s ease both;
+  }
+
+  .call[data-open] .bar,
+  .trust-line {
+    animation: none;
+  }
+
+  .btn:active,
+  .choice:not([aria-disabled='true']):active {
+    transform: none;
   }
 }

@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import projectStats from '@/lib/project-stats.json'
-import { CATEGORIES, Project } from '@/lib/projects'
+import type { Project } from '@/lib/projects'
+import { THEMES, themeOf } from '@/lib/themes'
+import { ThemeGlyph } from '@/components/ThemeGlyph'
 import { formatVerifiedDate } from '@/lib/status'
 import { PROJECT_FIGURES } from '@/components/Figures'
 import { ProjectDemo } from '@/components/ProjectDemo'
@@ -20,12 +22,19 @@ export default function ProjectDetail({ project }: { project: Project }) {
     { label: 'Limitations', href: project.records?.limitations },
   ].filter((l) => l.href)
 
+  const theme = THEMES.find((t) => t.id === themeOf(project))!
+
   return (
     <article className="wrap pb-28 pt-12 lg:pt-16">
       <header className={`grid gap-x-16 gap-y-12 ${Figure ? 'lg:grid-cols-[6fr_5fr]' : ''}`}>
-        <div>
-          <p className="label">
-            <Link href="/projects/" className="hover:text-ink">Projects</Link> / {CATEGORIES.find((c) => c.id === project.category)?.label}
+        <div className="min-w-0">
+          <p className="label flex items-center gap-2">
+            <Link href="/projects/" className="link">Projects</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={`/projects/#${theme.id}`} className="link inline-flex items-center gap-1.5">
+              <ThemeGlyph id={theme.id} />
+              {theme.name}
+            </Link>
           </p>
           <h1 className="page-title mt-4">{project.title}</h1>
           <p className="question mt-4 max-w-[40ch] text-[clamp(1.375rem,2.2vw,1.75rem)] leading-snug text-ink2">{project.subtitle}</p>
@@ -52,7 +61,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </p>
         </div>
         {Figure && (
-          <div className="self-start border border-rule bg-raised p-5 md:p-8">
+          <div className="min-w-0 self-start border border-rule bg-raised p-5 md:p-8">
             <Figure />
           </div>
         )}
