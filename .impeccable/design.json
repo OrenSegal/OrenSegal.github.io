@@ -7,82 +7,82 @@
       "paper": {
         "role": "neutral",
         "displayName": "Paper",
-        "canonical": "#f7f5ef"
+        "canonical": "#f3f4f6"
       },
       "raised": {
         "role": "neutral",
         "displayName": "Raised",
-        "canonical": "#fffefa"
+        "canonical": "#ffffff"
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#16150f"
+        "canonical": "#0c0d10"
       },
       "ink2": {
         "role": "neutral",
         "displayName": "Ink 2",
-        "canonical": "#5c5950"
+        "canonical": "#545964"
       },
       "rule": {
         "role": "neutral",
         "displayName": "Rule",
-        "canonical": "#dbd6c9"
+        "canonical": "#d1d4da"
       },
       "accent": {
         "role": "primary",
         "displayName": "Measured Blue",
-        "canonical": "#1f3ad6"
+        "canonical": "#1c3cf0"
       },
       "mark": {
         "role": "secondary",
         "displayName": "Guess Yellow",
-        "canonical": "#f7d55c"
+        "canonical": "#ffd640"
       },
       "neutral": {
         "role": "neutral",
         "displayName": "Comparison Grey",
-        "canonical": "#aaa597"
+        "canonical": "#a0a5b0"
       },
       "paper-dark": {
         "role": "neutral",
         "displayName": "Paper, dark",
-        "canonical": "#10100f"
+        "canonical": "#0b0c0e"
       },
       "raised-dark": {
         "role": "neutral",
         "displayName": "Raised, dark",
-        "canonical": "#191917"
+        "canonical": "#131519"
       },
       "ink-dark": {
         "role": "neutral",
         "displayName": "Ink, dark",
-        "canonical": "#eeece5"
+        "canonical": "#eceef2"
       },
       "ink2-dark": {
         "role": "neutral",
         "displayName": "Ink 2, dark",
-        "canonical": "#a6a398"
+        "canonical": "#9aa0ab"
       },
       "rule-dark": {
         "role": "neutral",
         "displayName": "Rule, dark",
-        "canonical": "#32312d"
+        "canonical": "#2c2f36"
       },
       "accent-dark": {
         "role": "primary",
         "displayName": "Measured Blue, dark",
-        "canonical": "#93a5ff"
+        "canonical": "#8ea2ff"
       },
       "mark-dark": {
         "role": "secondary",
         "displayName": "Guess Yellow, dark",
-        "canonical": "#e0b028"
+        "canonical": "#f2c230"
       },
       "neutral-dark": {
         "role": "neutral",
         "displayName": "Comparison Grey, dark",
-        "canonical": "#68655c"
+        "canonical": "#606570"
       }
     },
     "typographyMeta": {
@@ -100,7 +100,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Section numbers, dates, units and tags, in mono capitals."
+        "purpose": "Section numbers, dates, units, tags and the registration stamp, in mono capitals."
       }
     }
   }

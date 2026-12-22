@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Search, SunMoon } from 'lucide-react'
+import { Mark } from '@/components/Mark'
 
 export type PaletteItem = { label: string; hint: string; href: string }
 
@@ -14,13 +15,27 @@ const SECTIONS = [
   { label: 'Contact', href: '/#contact' },
 ]
 
-function toggleTheme() {
+// Flips the theme. Where the browser can, the new theme wipes out in a circle from the
+// button that was pressed; elsewhere, and under reduced motion, it just switches.
+function toggleTheme(e: React.MouseEvent) {
   const root = document.documentElement
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-  root.dataset.theme = dark ? 'light' : 'dark'
-  try {
-    localStorage.setItem('theme', root.dataset.theme)
-  } catch {}
+  const flip = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+    root.dataset.theme = dark ? 'light' : 'dark'
+    try {
+      localStorage.setItem('theme', root.dataset.theme)
+    } catch {}
+  }
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } }
+  if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip()
+  const { clientX: x, clientY: y } = e
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  doc.startViewTransition(flip).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+      { duration: 500, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' },
+    )
+  })
 }
 
 // The bar on every page, and the search it opens with Cmd+K, Ctrl+K or /.
@@ -28,6 +43,7 @@ export default function Nav({ items }: { items: PaletteItem[] }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const [at, setAt] = useState(0)
+  const [here, setHere] = useState('')
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   const found = items.filter((item) => words.every((w) => `${item.label} ${item.hint}`.toLowerCase().includes(w)))
@@ -48,6 +64,18 @@ export default function Nav({ items }: { items: PaletteItem[] }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  // On the home page, mark the section being read.
+  useEffect(() => {
+    const sections = SECTIONS.map((s) => document.getElementById(s.href.slice(2))).filter((el) => el !== null)
+    if (!sections.length) return
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setHere(entry.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    sections.forEach((el) => seen.observe(el))
+    return () => seen.disconnect()
   }, [])
 
   function go(href: string) {
@@ -72,10 +100,20 @@ export default function Nav({ items }: { items: PaletteItem[] }) {
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur">
         <div className="wrap flex h-14 items-center justify-between gap-4">
-          <Link href="/" className="font-serif text-xl font-medium tracking-[-0.01em]">Oren Segal</Link>
+          <Link href="/" className="display flex items-center gap-2.5 text-[1.375rem]">
+            <Mark className="h-3 w-7" />
+            Oren Segal
+          </Link>
           <nav aria-label="Sections" className="hidden gap-x-6 text-[0.9375rem] md:flex">
             {SECTIONS.map((s) => (
-              <Link key={s.href} href={s.href} className="text-ink2 transition-colors hover:text-ink">{s.label}</Link>
+              <Link
+                key={s.href}
+                href={s.href}
+                aria-current={here === s.href.slice(2) ? 'location' : undefined}
+                className="relative py-1 text-ink2 transition-colors duration-150 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:text-ink aria-[current]:text-ink aria-[current]:after:scale-x-100"
+              >
+                {s.label}
+              </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">

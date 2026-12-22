@@ -5,46 +5,48 @@
 /* Light is the default. Dark is its own set of steps, not an inversion. */
 :root {
   color-scheme: light;
-  --paper: 247 245 239;
-  --raised: 255 254 250;
-  --ink: 22 21 16;
-  --ink2: 92 89 80;
-  --rule: 219 214 201;
-  --accent: 31 58 214;
+  --paper: 243 244 246;
+  --raised: 255 255 255;
+  --ink: 12 13 16;
+  --ink2: 84 89 100;
+  --rule: 209 212 218;
+  --accent: 28 60 240;
   --accent-ink: 255 255 255;
-  --mark: 247 213 92;
-  --mark-ink: 22 21 16;
-  --neutral: 170 165 151;
+  --mark: 255 214 64;
+  --mark-ink: 12 13 16;
+  --neutral: 160 165 176;
+  /* Fast out of the gate, long settle. Used for everything that enters or opens. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --paper: 16 16 15;
-    --raised: 25 25 23;
-    --ink: 238 236 229;
-    --ink2: 166 163 152;
-    --rule: 50 49 45;
-    --accent: 147 165 255;
-    --accent-ink: 16 16 15;
-    --mark: 224 176 40;
-    --mark-ink: 16 16 15;
-    --neutral: 104 101 92;
+    --paper: 11 12 14;
+    --raised: 19 21 25;
+    --ink: 236 238 242;
+    --ink2: 154 160 171;
+    --rule: 44 47 54;
+    --accent: 142 162 255;
+    --accent-ink: 11 12 14;
+    --mark: 242 194 48;
+    --mark-ink: 11 12 14;
+    --neutral: 96 101 112;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: 16 16 15;
-  --raised: 25 25 23;
-  --ink: 238 236 229;
-  --ink2: 166 163 152;
-  --rule: 50 49 45;
-  --accent: 147 165 255;
-  --accent-ink: 16 16 15;
-  --mark: 224 176 40;
-  --mark-ink: 16 16 15;
-  --neutral: 104 101 92;
+  --paper: 11 12 14;
+  --raised: 19 21 25;
+  --ink: 236 238 242;
+  --ink2: 154 160 171;
+  --rule: 44 47 54;
+  --accent: 142 162 255;
+  --accent-ink: 11 12 14;
+  --mark: 242 194 48;
+  --mark-ink: 11 12 14;
+  --neutral: 96 101 112;
 }
 
 html {
@@ -67,39 +69,47 @@ body {
   outline-offset: 3px;
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal {
-    animation: none !important;
-  }
-}
-
 @layer components {
   .wrap {
     @apply mx-auto w-full max-w-[72rem] px-5 md:px-8;
   }
 
-  /* Small labels: section numbers, dates, units. */
+  /* Headlines, page titles and large figures: Bricolage, narrowed. */
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-stretch: 84%;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  /* The question a call asks, and subtitles: the same face, lighter and a little wider. */
+  .question {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-stretch: 92%;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  /* Small labels: section numbers, dates, units, stamps. */
   .label {
-    @apply font-mono text-[0.75rem] uppercase leading-normal tracking-[0.08em] text-ink2;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-stretch: 80%;
+    @apply text-[0.6875rem] uppercase leading-normal tracking-[0.06em] text-ink2;
   }
 
   .link {
-    @apply underline decoration-rule decoration-2 underline-offset-4 transition-colors hover:decoration-accent;
+    @apply underline decoration-rule decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-accent;
   }
 
   .btn {
-    @apply inline-flex h-11 items-center gap-2 border border-rule bg-raised px-4 text-base font-medium transition-colors hover:border-ink;
+    @apply inline-flex h-11 items-center gap-2 border border-rule bg-raised px-4 text-base font-medium hover:border-ink;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s var(--ease-out);
+  }
+
+  /* A press should feel like one. */
+  .btn:active,
+  .choice:not([aria-disabled='true']):active {
+    transform: scale(0.97);
   }
 
   .btn-primary {
@@ -107,11 +117,11 @@ body {
   }
 
   .page-title {
-    @apply text-balance font-serif text-[clamp(2.5rem,5.5vw,4rem)] font-medium leading-[1.02] tracking-[-0.02em];
+    @apply display text-balance text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.98];
   }
 
   .h2 {
-    @apply font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em];
+    @apply display text-[1.75rem] leading-tight;
   }
 
   .body {
@@ -120,11 +130,19 @@ body {
 
   /* A long read: the three posts. */
   .article h2 {
-    @apply mb-4 font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em];
+    @apply display mb-4 text-[1.75rem] leading-tight;
   }
 
-  .reveal {
-    animation: reveal 0.35s ease-out both;
+  /* Graph paper, behind the first screen only. */
+  .graph {
+    background-image: radial-gradient(rgb(var(--rule)) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  }
+
+  /* Drafting hatch: something is here and not yet open. */
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, rgb(var(--rule)) 0 1px, transparent 1px 7px);
   }
 }
 
@@ -134,13 +152,141 @@ body {
   }
 }
 
-/* The six calls. Without JavaScript every answer is on the page and the choices are not.
-   With it, an answer stays shut until its card is opened. */
+/* ---- The six calls ----
+   Without JavaScript every answer is on the page and the choices are not. With it, an
+   answer stays sealed until its card is opened, and then opens in a fixed order: the
+   seal folds, the panel grows, the text rises, the bars draw. */
+.call-answer,
+.call-seal {
+  display: grid;
+  transition: grid-template-rows 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+
+.call-answer > *,
+.call-seal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.call-answer {
+  grid-template-rows: 1fr;
+}
+
+.call-seal {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
 html:not(.js) .call-choices,
-html:not(.js) .call-tools {
+html:not(.js) .call-tools,
+html:not(.js) .call-record {
   display: none;
 }
 
 html.js .call:not([data-open]) .call-answer {
-  display: none;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+html.js .call:not([data-open]) .call-seal {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+html.js .call[data-open] .call-answer {
+  transition-delay: 0s;
+}
+
+.choice {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-out);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes palette {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.call[data-open] .rise {
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+
+.call[data-open] .bar {
+  transform-origin: left;
+  animation: draw 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 320ms);
+}
+
+.pop {
+  animation: pop 0.25s var(--ease-out) both;
+}
+
+/* The range under "trust" in the first headline draws once, on load. */
+.trust-line {
+  transform-origin: left;
+  animation: draw 0.7s var(--ease-out) 0.35s both;
+}
+
+.trust-dot {
+  animation: pop 0.3s var(--ease-out) 0.95s both;
+}
+
+dialog[open] {
+  transform-origin: top center;
+  animation: palette 0.18s var(--ease-out);
+}
+
+dialog[open]::backdrop {
+  animation: fade 0.18s ease-out;
+}
+
+/* The theme switch wipes out from the button, drawn in components/Nav.tsx. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
 }

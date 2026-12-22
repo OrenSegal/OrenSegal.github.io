@@ -18,7 +18,7 @@ export default function WritingIndex() {
       <ul className="mt-10 border-b border-rule">
         {posts.map((post) => (
           <li key={post.href} className="grid gap-x-10 gap-y-3 border-t border-rule py-8 md:grid-cols-[4fr_7fr]">
-            <h2 className="text-balance font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">
+            <h2 className="text-balance display text-[1.75rem] leading-tight">
               <Link href={post.href} className="hover:text-accent">{post.title}</Link>
             </h2>
             <p className="max-w-[62ch] text-lg leading-relaxed">{post.summary}</p>

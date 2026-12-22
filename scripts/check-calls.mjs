@@ -13,10 +13,14 @@ const text = html
   .replace(/&amp;/g, '&')
   .replace(/\s+/g, ' ')
 
+// Shelfie's measurements stay off the site until the app is finished. Empty this list then.
+const HELD = ['shelfie']
+
 const ids = new Set()
 const errors = calls.flatMap((c) => {
   const found = []
   if (ids.has(c.id)) found.push('the id is used twice')
+  if (HELD.includes(c.id) || HELD.includes(c.name.toLowerCase())) found.push('its results are held back for now')
   ids.add(c.id)
   if (!Number.isInteger(c.correct) || c.correct < 0 || c.correct >= c.choices.length) found.push('no choice is marked as the measured one')
   if (new Set(c.choices).size !== c.choices.length) found.push('two choices are the same')

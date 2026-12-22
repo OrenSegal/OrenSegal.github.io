@@ -1,5 +1,4 @@
-import type { JSX } from 'react'
-import { Apple, Banana, Carrot, Cherry, Croissant, Egg, Fish, Milk } from 'lucide-react'
+import type { CSSProperties, JSX } from 'react'
 
 // The data behind each call on the home page. Every number is copied from the
 // source named above its figure. Blue marks the result the call is about and
@@ -12,7 +11,7 @@ type Row = { label: string; value: number; shown: string; note?: string; mine?: 
 function Bars({ rows, max, unit }: { rows: Row[]; max: number; unit: string }) {
   return (
     <ul className="space-y-4 tabular" aria-label={unit}>
-      {rows.map((r) => (
+      {rows.map((r, i) => (
         <li key={r.label} title={`${r.label}: ${r.shown}`}>
           <p className="flex items-baseline justify-between gap-4 text-base">
             <span className={r.mine ? 'font-semibold' : ''}>{r.label}</span>
@@ -20,8 +19,8 @@ function Bars({ rows, max, unit }: { rows: Row[]; max: number; unit: string }) {
           </p>
           <p className="mt-1.5 flex items-center gap-3">
             <span
-              className={`h-5 min-w-[3px] rounded-r ${r.mine ? 'bg-accent' : 'bg-neutral'}`}
-              style={{ width: `calc((100% - 7rem) * ${r.value / max})` }}
+              className={`bar h-5 min-w-[3px] rounded-r ${r.mine ? 'bg-accent' : 'bg-neutral'}`}
+              style={{ width: `calc((100% - 7rem) * ${r.value / max})`, '--i': i } as CSSProperties}
             />
             <span className="flex-shrink-0 text-base font-semibold">{r.shown}</span>
           </p>
@@ -116,35 +115,21 @@ function Drops() {
   )
 }
 
-// Shelfie: scan-replay-eval, 2026-12-14. Visit 1 sends 8 crops ($0.003763), later visits 2 ($0.001182).
-const FOODS = [Milk, Egg, Carrot, Apple, Fish, Croissant, Banana, Cherry]
-const VISITS = [
-  { label: 'First visit', note: '8 sent to the cloud', sent: [0, 1, 2, 3, 4, 5, 6, 7] },
-  { label: 'Repeat visit', note: '2 sent, 69% cheaper', sent: [2, 6] },
-]
-
-function Shelf() {
+// rootcause docs/results.md, "Hand-written loop against LangGraph": 300 runs, Opus 5.5 high.
+function Orchestrator() {
   return (
-    <figure className="space-y-6">
-      {VISITS.map((v) => (
-        <div key={v.label} role="img" aria-label={`${v.label}: ${v.note}`}>
-          <div className="grid max-w-md grid-cols-8 gap-1 border-b-2 border-ink pb-1">
-            {FOODS.map((Food, i) => (
-              <span
-                key={i}
-                className={`flex aspect-square items-center justify-center rounded-sm ${v.sent.includes(i) ? 'bg-accent text-accent-ink' : 'text-ink2'}`}
-              >
-                <Food className="h-3/5 w-3/5" strokeWidth={1.5} aria-hidden="true" />
-              </span>
-            ))}
-          </div>
-          <p className="mt-2 flex max-w-md justify-between text-base">
-            <span className="font-semibold">{v.label}</span>
-            <span className="text-ink2">{v.note}</span>
-          </p>
-        </div>
-      ))}
-      <figcaption className={caption}>The same eight foods on each visit. Filled means the crop went to the cloud model.</figcaption>
+    <figure>
+      <Bars
+        unit="Cost per solved incident, one agent against an orchestrator with workers"
+        max={0.3745}
+        rows={[
+          { label: 'One agent, my loop', value: 0.1149, shown: '$0.1149', mine: true },
+          { label: 'Orchestrator with workers, my loop', value: 0.3745, shown: '$0.3745' },
+          { label: 'One agent, LangGraph', value: 0.1114, shown: '$0.1114', mine: true },
+          { label: 'Orchestrator with workers, LangGraph', value: 0.343, shown: '$0.3430' },
+        ]}
+      />
+      <figcaption className={caption}>Cost per solved incident over 300 runs. The same investigation and the same grader in all four.</figcaption>
     </figure>
   )
 }
@@ -168,7 +153,7 @@ function Toll() {
             </p>
             <div className="relative mt-2 h-5 border-l border-ink">
               <span
-                className={`absolute inset-y-1 rounded-sm ${s.mine ? 'bg-accent/25' : 'bg-neutral/40'}`}
+                className={`bar absolute inset-y-1 rounded-sm ${s.mine ? 'bg-accent/25' : 'bg-neutral/40'}`}
                 style={{ left: at(s.low), width: at(s.high - s.low) }}
               />
               <span
@@ -219,7 +204,7 @@ export const FIGURES: Record<string, () => JSX.Element> = {
   litmus: Mutants,
   reshet: Revenue,
   kashcash: Drops,
-  shelfie: Shelf,
+  orchestrator: Orchestrator,
   toll: Toll,
 }
 

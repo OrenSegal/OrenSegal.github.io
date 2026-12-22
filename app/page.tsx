@@ -22,12 +22,12 @@ const facts = [
 function Section({ id, n, title, intro, children }: { id: string; n: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-rule">
-      <div className="wrap grid gap-x-10 gap-y-4 py-16 lg:grid-cols-[10rem_1fr] lg:py-24">
+      <div className="wrap grid gap-x-10 gap-y-4 py-16 lg:grid-cols-[11rem_1fr] lg:py-24">
         <p className="label lg:sticky lg:top-24 lg:self-start">
           <span className="text-accent">{n}</span> / {id}
         </p>
         <div className="min-w-0">
-          <h2 id={`${id}-title`} className="font-serif text-[clamp(2.25rem,4.4vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.02em]">{title}</h2>
+          <h2 id={`${id}-title`} className="display text-[clamp(2.25rem,4.4vw,3.25rem)] leading-[1.05]">{title}</h2>
           {intro && <div className="body mt-4 text-ink2">{intro}</div>}
           <div className="mt-10">{children}</div>
         </div>
@@ -39,52 +39,57 @@ function Section({ id, n, title, intro, children }: { id: string; n: string; tit
 export default function Home() {
   return (
     <PageShell>
-      <header className="wrap grid gap-x-16 gap-y-12 pb-16 pt-12 lg:grid-cols-[7fr_4fr] lg:pb-20 lg:pt-20">
-        <div>
-          <p className="label">Oren Segal · Applied AI engineer · Brooklyn, NY</p>
-          <h1 className="mt-5 text-balance font-serif text-[clamp(2.5rem,5.4vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.025em]">
-            <span className="sr-only">Oren Segal, applied AI engineer. </span>
-            I build LLM agents and the evals that decide whether to <em>trust</em> them.
-          </h1>
-          <p className="body mt-6">
-            Founder of Shelfie, an iOS kitchen app in pre-launch. Before that, five years at Reshet 13, a national TV
-            network, most of them as senior data analyst, building its forecasting and ad-pricing models.
-          </p>
-          <p className="mt-6 flex max-w-[65ch] items-baseline gap-3 text-base">
-            <span className="h-2 w-2 flex-shrink-0 translate-y-[-1px] rounded-full bg-accent" aria-hidden="true" />
-            Open to applied AI, forward deployed and data science roles, full-time or contract. New York or remote. US
-            permanent resident, no sponsorship needed.
-          </p>
-          <p className="mt-8 flex flex-wrap gap-2">
-            <a href="#calls" className="btn btn-primary">
-              Make the call
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a href="/resume.pdf" className="btn">Resume</a>
-            <a href={`mailto:${EMAIL}`} className="btn">Email</a>
-            <a href={GH} className="btn">GitHub</a>
-            <a href={LINKEDIN} className="btn">LinkedIn</a>
-          </p>
-        </div>
+      <header className="relative isolate">
+        <div className="graph pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="wrap grid gap-x-16 gap-y-12 pb-16 pt-12 lg:grid-cols-[7fr_4fr] lg:pb-20 lg:pt-20">
+          <div>
+            <p className="label">Oren Segal · Applied AI engineer · Brooklyn, NY</p>
+            <h1 className="display mt-5 text-balance text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.94]">
+              <span className="sr-only">Oren Segal, applied AI engineer. </span>
+              I build LLM agents and the evals that decide whether to{' '}
+              <span className="relative inline-block">
+                trust
+                {/* An estimate with its range, under the one word the range is about. */}
+                <span className="absolute inset-x-0 -bottom-[0.1em] block h-[0.16em]" aria-hidden="true">
+                  <span className="trust-line absolute inset-0 block border-x-[3px] border-accent bg-[linear-gradient(rgb(var(--accent)),rgb(var(--accent)))] bg-[length:100%_3px] bg-center bg-no-repeat" />
+                  <span className="trust-dot absolute left-[64%] top-1/2 -mt-[0.1em] block h-[0.2em] w-[0.2em] rounded-full bg-accent ring-[3px] ring-paper" />
+                </span>
+              </span>{' '}
+              them.
+            </h1>
+            <p className="body mt-8">
+              Founder of Shelfie, an iOS kitchen app in pre-launch. Before that, five years at Reshet 13, a national TV
+              network, most of them as senior data analyst, building its forecasting and ad-pricing models.
+            </p>
+            <p className="mt-6 flex max-w-[65ch] items-baseline gap-3 text-base">
+              <span className="h-2 w-2 flex-shrink-0 translate-y-[-1px] rounded-full bg-accent" aria-hidden="true" />
+              Open to applied AI, forward deployed and data science roles, full-time or contract. New York or remote. US
+              permanent resident, no sponsorship needed.
+            </p>
+            <p className="mt-8 flex flex-wrap gap-2">
+              <a href="#calls" className="btn btn-primary">
+                Make the call
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="/resume.pdf" className="btn">Resume</a>
+              <a href={`mailto:${EMAIL}`} className="btn">Email</a>
+              <a href={GH} className="btn">GitHub</a>
+              <a href={LINKEDIN} className="btn">LinkedIn</a>
+            </p>
+          </div>
 
-        <dl className="self-end border-t border-ink">
-          {facts.map((f) => (
-            <div key={f.figure} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 border-b border-rule py-4">
-              <dt className="font-serif text-[2rem] font-medium leading-none tracking-[-0.02em] tabular">{f.figure}</dt>
-              <dd className="text-[0.9375rem] leading-snug text-ink2">{f.text}</dd>
-            </div>
-          ))}
-        </dl>
+          <dl className="self-end border-t-2 border-ink">
+            {facts.map((f) => (
+              <div key={f.figure} className="grid grid-cols-[8rem_1fr] items-baseline gap-x-4 border-b border-rule py-4">
+                <dt className="display text-[2.25rem] leading-none tabular">{f.figure}</dt>
+                <dd className="text-[0.9375rem] leading-snug text-ink2">{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </header>
 
-      <Section
-        id="calls"
-        n="01"
-        title="Make the call"
-        intro={<p>Six questions I had to answer at work. Make your call on each, then see what I measured, and where the measurement stops.</p>}
-      >
-        <Calls />
-      </Section>
+      <Calls email={EMAIL} />
 
       <Section
         id="work"
@@ -96,7 +101,7 @@ export default function Home() {
           {featured.map((p) => (
             <li key={p.id} className="grid gap-x-10 gap-y-3 border-t border-rule py-7 md:grid-cols-[4fr_7fr]">
               <div>
-                <h3 className="font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">
+                <h3 className="display text-[1.75rem] leading-tight">
                   <Link href={`/projects/${p.id}/`} className="hover:text-accent">{p.title}</Link>
                 </h3>
                 <p className="mt-1 text-base text-ink2">{p.subtitle}</p>
@@ -166,7 +171,7 @@ export default function Home() {
         <ul className="border-b border-rule">
           {posts.map((post) => (
             <li key={post.href} className="grid gap-x-10 gap-y-2 border-t border-rule py-7 md:grid-cols-[4fr_7fr]">
-              <h3 className="text-balance font-serif text-[1.625rem] font-medium leading-tight tracking-[-0.01em]">
+              <h3 className="text-balance display text-[1.625rem] leading-tight">
                 <Link href={post.href} className="hover:text-accent">{post.title}</Link>
               </h3>
               <p className="max-w-[62ch] text-lg leading-relaxed">{post.summary}</p>
@@ -197,7 +202,7 @@ export default function Home() {
           reporting and forecasts for a business that runs on spreadsheets, and testing an AI agent before you rely on it.
         </p>
         <p className="mt-8">
-          <a href={`mailto:${EMAIL}`} className="link break-all font-serif text-[clamp(1.75rem,5vw,3.5rem)] font-medium leading-tight tracking-[-0.02em] decoration-accent">
+          <a href={`mailto:${EMAIL}`} className="link break-all display text-[clamp(1.75rem,5vw,3.5rem)] leading-tight decoration-accent">
             {EMAIL}
           </a>
         </p>

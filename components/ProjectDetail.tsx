@@ -28,7 +28,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             <Link href="/projects/" className="hover:text-ink">Projects</Link> / {CATEGORIES.find((c) => c.id === project.category)?.label}
           </p>
           <h1 className="page-title mt-4">{project.title}</h1>
-          <p className="mt-4 max-w-[40ch] font-serif text-[clamp(1.375rem,2.2vw,1.75rem)] leading-snug text-ink2">{project.subtitle}</p>
+          <p className="question mt-4 max-w-[40ch] text-[clamp(1.375rem,2.2vw,1.75rem)] leading-snug text-ink2">{project.subtitle}</p>
           <p className="body mt-8">{project.description}</p>
           <p className="mt-6 flex flex-wrap gap-2">
             {links.map((l, i) => (

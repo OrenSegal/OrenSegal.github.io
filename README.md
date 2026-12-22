@@ -44,5 +44,5 @@ every push to `main`.
 
 ## License
 
-Code is MIT (see [LICENSE](LICENSE)). The Newsreader, Geist and Geist Mono fonts are
+Code is MIT (see [LICENSE](LICENSE)). The Bricolage Grotesque, Hanken Grotesk and Martian Mono fonts are
 under the SIL Open Font License (see the `-OFL.txt` files in [app/fonts](app/fonts)).

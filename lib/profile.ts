@@ -1,5 +1,6 @@
 // The parts of the home page that are about the person, not one project.
-// Experience follows public/resume.pdf line for line; change them together.
+// Experience follows public/resume.pdf, less Shelfie's measured results, which stay off the
+// site until the app is finished. Change the two together.
 
 export const EMAIL = 'orenssegal@gmail.com'
 export const GH = 'https://github.com/OrenSegal'
@@ -13,7 +14,7 @@ export const experience: { when: string; role: string; org: string; where: strin
     where: 'New York',
     points: [
       'Own the architecture of an iOS app and backend that turn a camera walk-through of a kitchen into a live inventory.',
-      'Put recognition on the phone first, with a cloud model only for the rest. In replay, a repeat scan costs 69% less.',
+      'Put recognition on the phone first, with a cloud model only for the rest.',
       'Built a scripted replay eval that fails CI when a change loses recall or precision, adds duplicates or costs more.',
       'Routed cloud model calls through one gateway with per-user and global daily limits and a circuit breaker.',
     ],

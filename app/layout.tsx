@@ -3,20 +3,25 @@ import localFont from 'next/font/local'
 import './globals.css'
 import Footer from '@/components/Footer'
 
-// Self-hosted, so a build never waits on a font server. Newsreader sets headings,
-// questions and figures. Geist sets everything read at length, Geist Mono the labels.
-const serif = localFont({
-  src: [
-    { path: './fonts/newsreader.woff2', weight: '200 800', style: 'normal' },
-    { path: './fonts/newsreader-italic.woff2', weight: '200 800', style: 'italic' },
-  ],
-  variable: '--font-serif',
+// Self-hosted, so a build never waits on a font server. Bricolage Grotesque, narrowed on its
+// width axis, sets headlines, questions and figures. Hanken Grotesk sets everything read at
+// length. Martian Mono, also narrowed, sets the labels.
+const display = localFont({
+  src: './fonts/bricolage-grotesque.woff2',
+  weight: '200 800',
+  declarations: [{ prop: 'font-stretch', value: '75% 100%' }],
+  variable: '--font-display',
 })
-const sans = localFont({ src: './fonts/geist.woff2', weight: '100 900', variable: '--font-sans' })
-const mono = localFont({ src: './fonts/geist-mono.woff2', weight: '100 900', variable: '--font-mono' })
+const sans = localFont({ src: './fonts/hanken-grotesk.woff2', weight: '100 900', variable: '--font-sans' })
+const mono = localFont({
+  src: './fonts/martian-mono.woff2',
+  weight: '100 800',
+  declarations: [{ prop: 'font-stretch', value: '75% 112.5%' }],
+  variable: '--font-mono',
+})
 
 const description =
-  'Applied AI engineer. I build LLM agents and the evals that decide whether to trust them. Six decisions from my work, each with the data that settled it: rootcause, litmus, Shelfie and more.'
+  'Applied AI engineer. I build LLM agents and the evals that decide whether to trust them. Six questions from my work. Register your call, then see what I measured: rootcause, litmus, ad pricing at a TV network and more.'
 
 export const metadata: Metadata = {
   title: 'Oren Segal | Applied AI Engineer',
@@ -65,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <script

@@ -4,6 +4,8 @@ import type { Config } from 'tailwindcss'
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`
 
 const config: Config = {
+  // Hover styles only where a pointer can hover, so a tap never leaves one stuck.
+  future: { hoverOnlyWhenSupported: true },
   content: ['./components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './lib/**/*.ts'],
   theme: {
     extend: {
@@ -23,7 +25,7 @@ const config: Config = {
         neutral: token('neutral'),
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },

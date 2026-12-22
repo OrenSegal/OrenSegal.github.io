@@ -23,10 +23,6 @@
       {
         "label": "The 117 real builds",
         "href": "https://github.com/OrenSegal/rootcause/blob/main/docs/ci-benchmark.md"
-      },
-      {
-        "label": "An earlier benchmark",
-        "href": "/writing/rootcause-benchmark/"
       }
     ]
   },
@@ -54,6 +50,33 @@
       {
         "label": "The 12 results",
         "href": "https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md"
+      }
+    ]
+  },
+  {
+    "id": "orchestrator",
+    "project": "rootcause",
+    "topic": "One agent or several",
+    "name": "rootcause",
+    "question": "I ran the same incident investigation two ways on the same model: one agent, and an orchestrator handing the work to workers. Accuracy showed no detectable difference. What did splitting the work do to the cost per solved incident?",
+    "choices": [
+      "Cut it by a third",
+      "About the same",
+      "Doubled it",
+      "Tripled it"
+    ],
+    "correct": 3,
+    "headline": "About three times the cost",
+    "answer": "The orchestrator with workers cost $0.3745 per solved incident against $0.1149 for a single agent, and took about twice as long. Rebuilt in LangGraph, the comparison came out the same way.",
+    "limit": "300 runs on one model, Opus 5.5 at high effort. The design would not have detected an accuracy gap under about 12 to 15 points, so a smaller difference either way is not ruled out.",
+    "links": [
+      {
+        "label": "Read the benchmark",
+        "href": "/writing/rootcause-benchmark/"
+      },
+      {
+        "label": "The result tables",
+        "href": "https://github.com/OrenSegal/rootcause/blob/main/docs/results.md"
       }
     ]
   },
@@ -97,32 +120,6 @@
       {
         "label": "Resume",
         "href": "/resume.pdf"
-      }
-    ]
-  },
-  {
-    "id": "shelfie",
-    "topic": "What to send to the cloud",
-    "name": "Shelfie",
-    "question": "Shelfie, my iOS app, turns a camera walk-through of a kitchen into a live inventory. The first scan sends all 8 foods to a cloud model. How many does a repeat visit send?",
-    "choices": [
-      "1",
-      "2",
-      "4",
-      "All 8"
-    ],
-    "correct": 1,
-    "headline": "2 of 8",
-    "answer": "Recognition runs on the phone first, and the cloud model sees only the foods that changed. The repeat scan cost 69% less.",
-    "limit": "Measured in replay, on a made-up kitchen of eight foods. The app is pre-launch.",
-    "links": [
-      {
-        "label": "shelfie.food",
-        "href": "https://shelfie.food"
-      },
-      {
-        "label": "The gateway behind it",
-        "href": "/projects/llm-gateway-kit/"
       }
     ]
   },

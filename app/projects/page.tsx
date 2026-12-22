@@ -18,12 +18,12 @@ export default function ProjectsIndex() {
       <h1 className="page-title">Projects</h1>
       <p className="body mt-4 text-ink2">{description}</p>
       {CATEGORIES.map((category) => (
-        <section key={category.id} className="mt-14 grid gap-x-10 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[10rem_1fr]">
+        <section key={category.id} className="mt-14 grid gap-x-10 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[11rem_1fr]">
           <h2 className="label">{category.label}</h2>
           <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
             {projects.filter((p) => p.category === category.id).map((p) => (
               <li key={p.id}>
-                <h3 className="font-serif text-[1.625rem] font-medium leading-tight tracking-[-0.01em]">
+                <h3 className="display text-[1.625rem] leading-tight">
                   <Link href={`/projects/${p.id}/`} className="hover:text-accent">{p.title}</Link>
                 </h3>
                 <p className="mt-1 text-base text-ink2">{p.subtitle}</p>
