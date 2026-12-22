@@ -1,4 +1,4 @@
-// Small, data-only demonstrations for tiles whose repos publish a figure.
+// Small, data-only demonstrations for project pages whose repos publish a figure.
 // Every number below is copied from the named public source; projects without
 // a published figure get no demo rather than an invented one.
 import type { JSX } from 'react'
@@ -11,10 +11,6 @@ const ORCHESTRATION = [
 ]
 const ORCH_MAX = 0.4
 
-// rootcause results/litmus/2026-10-15.md: 12 mutants of the investigator brief,
-// 11 survived, 1 inconclusive (the emptied brief could not run), 0 killed.
-const LITMUS = { survived: 11, inconclusive: 1, killed: 0 }
-
 // rag-generation README: hybrid vs BM25 on MRR, paired difference with a
 // bootstrap interval, 55 labelled queries over 1,365 reviews.
 const MRR = { delta: 0.1, low: 0.02, high: 0.18, axisMin: -0.05, axisMax: 0.25 }
@@ -23,22 +19,22 @@ const MRR = { delta: 0.1, low: 0.02, high: 0.18, axisMin: -0.05, axisMax: 0.25 }
 // verification code; CI turned red on each.
 const PLANTED = { caught: 3, total: 3 }
 
-const label = 'mt-2 font-mono text-[11px] leading-snug text-ink-faint'
+const label = 'mt-3 max-w-[62ch] text-base leading-snug'
 
 function Orchestration() {
   return (
-    <figure className="mt-4" aria-label="cost per solved incident, single agent versus orchestrator with workers">
+    <figure className="mb-16 max-w-3xl" aria-label="cost per solved incident, single agent versus orchestrator with workers">
       <div className="space-y-1.5">
         {ORCHESTRATION.map((h) => (
-          <div key={h.harness} className="grid grid-cols-[5.5rem_1fr] items-center gap-x-3 font-mono text-[11px] tabular text-ink-faint">
+          <div key={h.harness} className="grid grid-cols-[6rem_1fr] items-center gap-x-3 text-base tabular">
             <span>{h.harness}</span>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="h-1.5 bg-ink" style={{ width: `${(h.single / ORCH_MAX) * 100}%` }} />
+                <span className="h-4 flex-shrink-0 bg-black" style={{ width: `${(h.single / ORCH_MAX) * 60}%` }} />
                 <span>${h.single.toFixed(4)} single</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="h-1.5 bg-ink-ghost" style={{ width: `${(h.orchestrated / ORCH_MAX) * 100}%` }} />
+                <span className="h-4 flex-shrink-0 bg-bar-magenta" style={{ width: `${(h.orchestrated / ORCH_MAX) * 60}%` }} />
                 <span>${h.orchestrated.toFixed(4)} orchestrator + workers</span>
               </div>
             </div>
@@ -50,40 +46,16 @@ function Orchestration() {
   )
 }
 
-function Mutants() {
-  const cells = [
-    ...Array(LITMUS.killed).fill('killed'),
-    ...Array(LITMUS.survived).fill('survived'),
-    ...Array(LITMUS.inconclusive).fill('inconclusive'),
-  ]
-  return (
-    <figure className="mt-4" aria-label="12 mutants of the rootcause brief: 11 survived, 1 inconclusive, 0 killed">
-      <div className="flex gap-1.5">
-        {cells.map((state, i) => (
-          <span
-            key={i}
-            title={state}
-            className={`h-5 w-5 ${state === 'killed' ? 'bg-accent' : state === 'survived' ? 'bg-ink-ghost' : 'bg-panel'}`}
-          />
-        ))}
-      </div>
-      <figcaption className={label}>
-        12 broken copies of the rootcause brief, run against its own eval suite: 11 survived, 1 could not run, 0 caught. Orange would mark a catch; there are none.
-      </figcaption>
-    </figure>
-  )
-}
-
 function MrrDelta() {
   const pct = (v: number) => ((v - MRR.axisMin) / (MRR.axisMax - MRR.axisMin)) * 100
   return (
-    <figure className="mt-4" aria-label="hybrid minus BM25 on MRR: +0.10, interval 0.02 to 0.18">
+    <figure className="mb-16 max-w-3xl" aria-label="hybrid minus BM25 on MRR: +0.10, interval 0.02 to 0.18">
       <div className="relative h-5">
-        <span className="absolute inset-y-0 w-px bg-ink-faint" style={{ left: `${pct(0)}%` }} />
-        <span className="absolute top-1/2 h-px -translate-y-1/2 bg-ink" style={{ left: `${pct(MRR.low)}%`, width: `${pct(MRR.high) - pct(MRR.low)}%` }} />
-        <span className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" style={{ left: `${pct(MRR.delta)}%` }} />
+        <span className="absolute inset-y-0 w-0.5 bg-black" style={{ left: `${pct(0)}%` }} />
+        <span className="absolute top-1/2 h-2 -translate-y-1/2 bg-bar-grey" style={{ left: `${pct(MRR.low)}%`, width: `${pct(MRR.high) - pct(MRR.low)}%` }} />
+        <span className="absolute top-1/2 h-5 w-1.5 -translate-x-1/2 -translate-y-1/2 bg-black" style={{ left: `${pct(MRR.delta)}%` }} />
       </div>
-      <div className="flex justify-between font-mono text-[11px] tabular text-ink-faint">
+      <div className="flex justify-between text-base tabular">
         <span>0</span>
         <span>hybrid minus BM25, MRR: +0.10 (0.02 to 0.18)</span>
       </div>
@@ -94,10 +66,10 @@ function MrrDelta() {
 
 function Planted() {
   return (
-    <figure className="mt-4" aria-label="3 planted bugs, 3 caught by CI">
+    <figure className="mb-16 max-w-3xl" aria-label="3 planted bugs, 3 caught by CI">
       <div className="flex gap-1.5">
         {Array.from({ length: PLANTED.total }).map((_, i) => (
-          <span key={i} className={`h-5 w-5 ${i < PLANTED.caught ? 'bg-accent' : 'bg-ink-ghost'}`} title="caught" />
+          <span key={i} className={`h-10 w-10 ${i < PLANTED.caught ? 'bg-bar-green' : 'bg-bar-grey'}`} title="caught" />
         ))}
       </div>
       <figcaption className={label}>Three bugs planted in the verification code, one at a time. CI went red on each. That is the whole eval, and it is small.</figcaption>
@@ -118,20 +90,20 @@ const CITED = {
 function Cited() {
   const parts = CITED.claim.split(new RegExp(`(${CITED.missing.map((m) => m.replace('$', '\\$')).join('|')})`))
   return (
-    <figure className="mt-4" aria-label="the cited#1 regression: a made-up funding round, before and after the fix">
-      <p className="text-sm text-ink">
+    <figure className="mb-16 max-w-3xl" aria-label="the cited#1 regression: a made-up funding round, before and after the fix">
+      <p className="text-lg">
         {parts.map((part, i) =>
           CITED.missing.includes(part) ? (
-            <span key={i} className="underline decoration-accent decoration-dotted underline-offset-4">{part}</span>
+            <span key={i} className="underline decoration-bar-red decoration-2 decoration-dotted underline-offset-4">{part}</span>
           ) : (
             part
           ),
         )}
       </p>
-      <p className="mt-1 text-sm text-ink-faint">cited page, excerpt: {CITED.page}</p>
-      <dl className="mt-2 font-mono text-[11px] leading-relaxed">
-        <div className="flex gap-3"><dt className="w-12 flex-shrink-0 text-ink-faint">before</dt><dd className="text-ink-faint">{CITED.before}</dd></div>
-        <div className="flex gap-3"><dt className="w-12 flex-shrink-0 text-ink-faint">after</dt><dd className="text-ink">{CITED.after}</dd></div>
+      <p className="mt-1 text-lg">cited page, excerpt: {CITED.page}</p>
+      <dl className="mt-2 text-base leading-relaxed">
+        <div className="flex gap-3"><dt className="w-16 flex-shrink-0 font-bold">before</dt><dd className="text-ink-faint">{CITED.before}</dd></div>
+        <div className="flex gap-3"><dt className="w-16 flex-shrink-0 font-bold">after</dt><dd className="text-ink">{CITED.after}</dd></div>
       </dl>
       <figcaption className={label}>The regression test from cited#1, rerun on current main against its full page text (on this one sentence alone the tool answers unverified: too little text). Dotted: the specifics the page does not contain.</figcaption>
     </figure>
@@ -140,13 +112,12 @@ function Cited() {
 
 const DEMOS: Record<string, () => JSX.Element> = {
   rootcause: Orchestration,
-  litmus: Mutants,
   cited: Cited,
   'rag-generation': MrrDelta,
   'signal-scout': Planted,
 }
 
-export function TileDemo({ id }: { id: string }) {
+export function ProjectDemo({ id }: { id: string }) {
   const Demo = DEMOS[id]
   return Demo ? <Demo /> : null
 }

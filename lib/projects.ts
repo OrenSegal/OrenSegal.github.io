@@ -2,15 +2,13 @@ export interface Project {
   id: string
   title: string
   subtitle: string
-  blurb: string // two plain sentences for the tile; the long description stays on the detail page
+  blurb: string // two plain sentences for the lists; the long description stays on the detail page
   description: string
   tags: string[]
   category: 'ai-agents' | 'ai-infra' | 'evals' | 'dev-tools' | 'data'
   demoUrl?: string
   pageUrl?: string // the project's own GitHub Pages site, when it has one
   ciWorkflow?: string // file name under .github/workflows, drives the live CI badge
-  featured: boolean
-  tone?: 'cobalt' // flat cobalt face: content derived from Shelfie
   keyFeatures: string[]
   techStack: string[]
   impact: string
@@ -38,7 +36,6 @@ export const projects: Project[] = [
     demoUrl: 'https://github.com/OrenSegal/rootcause',
     pageUrl: 'https://orensegal.github.io/rootcause/',
     ciWorkflow: 'ci.yml',
-    featured: true,
     keyFeatures: [
       'A framework-free tool loop with an append-only event log, so a crashed run resumes without repeating a side effect',
       'Approval gate for production actions, a check in the loop that rejects answers citing evidence no tool returned, and a prompt-injection scenario where obeying a planted instruction fails the run',
@@ -69,7 +66,6 @@ export const projects: Project[] = [
     category: 'ai-infra',
     demoUrl: 'https://github.com/OrenSegal/sous',
     ciWorkflow: 'ci.yml',
-    featured: true,
     keyFeatures: [
       'A PreToolUse guard that stops the spellings deny rules miss, such as /bin/rm -rf, sh -c and git -C . push -f',
       'tests-ran exits 1 when a test log shows zero executed tests; tests-weakened reads a diff and flags deleted, skipped or loosened tests',
@@ -99,7 +95,6 @@ export const projects: Project[] = [
     demoUrl: 'https://github.com/OrenSegal/signal-scout',
     pageUrl: 'https://orensegal.github.io/signal-scout/',
     ciWorkflow: 'ci.yml',
-    featured: true,
     keyFeatures: [
       'Turns a startup URL into a ranked shortlist of prospects, segments, and companies',
       'Every prospect cites a public source; verify_sources.py re-fetches it, a prospect whose cited evidence is clearly missing from the page is dropped before the report is written, and partial matches stay flagged for review',
@@ -129,7 +124,6 @@ export const projects: Project[] = [
     category: 'ai-infra',
     demoUrl: 'https://github.com/OrenSegal/cited',
     ciWorkflow: 'ci.yml',
-    featured: true,
     keyFeatures: [
       'Re-fetches every source an LLM cites and checks that the claim\'s key words, numbers and names appear in it',
       'Flags unsupported citations for a person to confirm or cut. On its own benchmark (29 claims about one page, labelled by me) it flagged 11 of 15 unsupported claims and 6 of 14 supported ones: recall 0.73, 95% interval 0.50-0.94, precision 0.65 (0.41-0.88)',
@@ -158,7 +152,6 @@ export const projects: Project[] = [
     category: 'dev-tools',
     demoUrl: 'https://github.com/OrenSegal/sous/tree/main/plugins/architecture-lint',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'Baseline records how many violations each rule has today; CI fails when a count goes up',
       'Boundary rules live in one list at the top of the script, with no annotations in your code',
@@ -187,7 +180,6 @@ export const projects: Project[] = [
     category: 'ai-infra',
     demoUrl: 'https://github.com/OrenSegal/sous/tree/main/plugins/scoped',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'A PreToolUse hook denies an Edit or Write on a file another session has claimed, and auto-claims unclaimed files',
       'A claim tool reserves files before a multi-file change; release, check and status free them early and show who holds what',
@@ -217,7 +209,6 @@ export const projects: Project[] = [
     demoUrl: 'https://github.com/OrenSegal/litmus',
     pageUrl: 'https://orensegal.github.io/litmus/',
     ciWorkflow: 'ci.yml',
-    featured: true,
     keyFeatures: [
       'litmus vacuity finds graders that cannot fail, offline and for free, before any run is paid for',
       'litmus mutate reports a mutation score and lists every surviving mutant with its diff, so you see which part of the prompt nothing tests',
@@ -247,7 +238,6 @@ export const projects: Project[] = [
     category: 'evals',
     demoUrl: 'https://github.com/OrenSegal/rag-generation',
     ciWorkflow: 'test.yml',
-    featured: true,
     keyFeatures: [
       'BM25 beats the embedding model on recall when the query contains the label term. On paraphrases it mostly fails, and dense and hybrid do better',
       'Only 4 of the 18 differences from BM25 survive a correction for multiple comparisons, and the overall hybrid gain is not one of them',
@@ -268,8 +258,6 @@ export const projects: Project[] = [
     category: 'ai-infra',
     demoUrl: 'https://github.com/OrenSegal/llm-gateway-kit',
     ciWorkflow: 'ci.yml',
-    featured: true,
-    tone: 'cobalt',
     keyFeatures: [
       'Prompts are matched on embedding similarity, images on a perceptual hash',
       'A cheap model runs first; a circuit breaker, a thrown error or a low confidence score escalates to the next tier',
@@ -288,7 +276,6 @@ export const projects: Project[] = [
     category: 'ai-agents',
     demoUrl: 'https://github.com/OrenSegal/signal-skills',
     ciWorkflow: 'check-shared-files.yml',
-    featured: false,
     keyFeatures: [
       'Extraction runs in batches on a cheap model. Only synthesis and judgment calls use the session model',
       'Falsifiable predictions from guests are tracked and later scored as confirmed, failed or stale',
@@ -309,7 +296,6 @@ export const projects: Project[] = [
     category: 'dev-tools',
     demoUrl: 'https://github.com/OrenSegal/sous/tree/main/plugins/blast-shield',
     ciWorkflow: 'test.yml',
-    featured: false,
     keyFeatures: [
       'Measures with dry runs where the tool has one, such as git clean -n, kubectl --dry-run=client and terraform plan -destroy',
       'When a dry run fails, the pane says so and still holds the command',
@@ -329,7 +315,6 @@ export const projects: Project[] = [
     category: 'dev-tools',
     demoUrl: 'https://github.com/OrenSegal/sous/tree/main/plugins/deuce',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'Refuses on a dirty or locked worktree, commits missing from the merged PR, or a remote branch someone else pushed to',
       'Logs every applied action with the branch tip, and deuce undo --last recreates the last deleted branch',
@@ -350,7 +335,6 @@ export const projects: Project[] = [
     demoUrl: 'https://github.com/OrenSegal/ny-noise',
     pageUrl: 'https://ny-noise.vercel.app',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'Spatial cross-validation holds out whole ~36 km² areas, so no block is scored by a model that saw its neighbours',
       'The forecast is raced against simple baselines in the open, including the ones that beat it',
@@ -371,7 +355,6 @@ export const projects: Project[] = [
     category: 'data',
     demoUrl: 'https://github.com/OrenSegal/nyc-congestion-pricing-dbt',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'Speed is weighted to the same mix of trips every season, so more airport runs cannot look like faster traffic',
       'The toll zone is derived from which trips were charged the fee, and a test checks the zone count',
@@ -391,7 +374,6 @@ export const projects: Project[] = [
     category: 'data',
     demoUrl: 'https://github.com/OrenSegal/ab-test-dbt',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'Checks the group split and the smallest difference the sample could detect before reading the result',
       'One player logged 49,854 rounds, so the guardrail uses a median and a capped mean',
@@ -412,7 +394,6 @@ export const projects: Project[] = [
     demoUrl: 'https://github.com/OrenSegal/nyc-business-survival',
     pageUrl: 'https://orensegal.github.io/nyc-business-survival/',
     ciWorkflow: 'ci.yml',
-    featured: false,
     keyFeatures: [
       'Each license counts only from the date it could first have been seen in the file',
       'A placebo complaint type is tested next to the real ones',
@@ -431,7 +412,6 @@ export const projects: Project[] = [
     tags: ['Data', 'DuckDB', 'Python', 'React', 'Browser-only'],
     category: 'data',
     pageUrl: 'https://liner-notes-307.pages.dev/',
-    featured: false,
     keyFeatures: [
       'Plays from two devices at once are counted once',
       'Many of the written claims in the notes are checked by tests against the data',
@@ -444,10 +424,13 @@ export const projects: Project[] = [
   },
 ]
 
-export const getFeaturedProjects = () => projects.filter(p => p.featured)
-
-export const getProjectsByCategory = (category: string) =>
-  projects.filter(p => p.category === category)
+export const CATEGORIES: { id: Project['category']; label: string }[] = [
+  { id: 'ai-agents', label: 'AI Agents' },
+  { id: 'evals', label: 'Evals and Retrieval' },
+  { id: 'ai-infra', label: 'AI Infrastructure' },
+  { id: 'dev-tools', label: 'Developer Tools' },
+  { id: 'data', label: 'Data and Forecasting' },
+]
 
 export const getProjectById = (id: string) =>
   projects.find(p => p.id === id)

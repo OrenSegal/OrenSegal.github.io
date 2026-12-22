@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/fetch-github-stats.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-claims.mjs",
     "start": "next start",
     "lint": "next lint"
   },

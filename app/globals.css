@@ -3,113 +3,50 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #000 #c4c4c0;
 }
 
 body {
-  background: #000000;
-  color: #ffffff;
-  caret-color: #ff8c1a;
+  background: #fff;
+  color: #000;
 }
 
-/* Browser surfaces carry the design too */
 ::selection {
   background: #ff8c1a;
-  color: #000000;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #141414;
-  border-radius: 0;
-  border: 2px solid #000000;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #ff8c1a;
+  color: #000;
 }
 
 :focus-visible {
-  outline: 2px solid #ff8c1a;
-  outline-offset: 2px;
-}
-
-/* Live tiles: the title is struck on hover or focus, and the foot swaps its
-   meta line for the verified strip. Nothing moves that the visitor is reading. */
-.tile-title {
-  transition: color 200ms ease, text-shadow 200ms ease;
-}
-
-.tile:hover .tile-title,
-.tile:focus-visible .tile-title {
-  color: #ff8c1a;
-  text-shadow: 0 0 24px rgba(255, 140, 26, 0.45);
-}
-
-.tile-foot {
-  position: relative;
-}
-
-.tile-meta,
-.tile-live {
-  transition: opacity 250ms ease;
-}
-
-.tile-live {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0;
-}
-
-.tile:hover .tile-live,
-.tile:focus-visible .tile-live {
-  opacity: 1;
-}
-
-.tile:hover .tile-meta,
-.tile:focus-visible .tile-meta {
-  opacity: 0;
-}
-
-.tile:active {
-  transform: scale(0.99);
-}
-
-/* The one glow the world allows: a struck value. */
-.struck {
-  color: #ff8c1a;
-  text-shadow: 0 0 24px rgba(255, 140, 26, 0.45);
+  outline: 4px solid currentColor;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+}
+
+@layer components {
+  .condensed {
+    font-stretch: 70%;
+  }
+
+  .link {
+    @apply underline decoration-2 underline-offset-4;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 4px;
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
   .tabular {
     font-variant-numeric: tabular-nums;
   }

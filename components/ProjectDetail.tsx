@@ -1,140 +1,109 @@
-import { Project } from '@/lib/projects'
-import { CATEGORIES } from '@/components/Projects'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import claims from '@/lib/claims.json'
+import projectStats from '@/lib/project-stats.json'
+import { CATEGORIES, Project } from '@/lib/projects'
+import { fieldForProject } from '@/lib/fields'
+import { formatVerifiedDate } from '@/lib/status'
+import { EVIDENCE } from '@/components/Evidence'
+import { ProjectDemo } from '@/components/ProjectDemo'
 import { RootcauseResults } from '@/components/RootcauseResults'
 
-const recordLink =
-  'text-ink-dim underline decoration-accent-dim underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
+const STATS: Record<string, { pushedAt: string | null }> = projectStats
+const h2 = 'text-2xl font-bold'
 
-interface ProjectDetailProps {
-  project: Project
-}
+export default function ProjectDetail({ project }: { project: Project }) {
+  // rootcause shows its full results table below instead of the home-page figure.
+  const claim = claims.find((c) => c.project === project.id && c.id !== 'rootcause')
+  const Figure = claim && EVIDENCE[claim.id]
+  const pushedAt = STATS[project.id]?.pushedAt
+  const links = [
+    { label: 'Source on GitHub', href: project.demoUrl },
+    { label: 'Project page', href: project.pageUrl },
+    { label: 'Decision records', href: project.records?.decisions },
+    { label: 'Limitations', href: project.records?.limitations },
+  ].filter((l) => l.href)
 
-export default function ProjectDetail({ project }: ProjectDetailProps) {
+  const intro = (
+    <>
+      <p className="max-w-[62ch] text-lg leading-relaxed">{project.description}</p>
+      <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-lg font-bold">
+        {links.map((l) => (
+          <a key={l.label} href={l.href} className="link">{l.label}</a>
+        ))}
+      </p>
+      <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
+        {CATEGORIES.find((c) => c.id === project.category)?.label}
+        {pushedAt && `, last pushed ${formatVerifiedDate(pushedAt)}`}
+        {project.ciWorkflow && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`https://github.com/OrenSegal/${project.id}/actions/workflows/${project.ciWorkflow}/badge.svg?branch=main`}
+            alt="Current CI status"
+            height={20}
+            className="h-5 w-auto"
+          />
+        )}
+      </p>
+    </>
+  )
+
   return (
-    <div className="min-h-screen px-4 pb-20 pt-24 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <Link
-          href="/#work"
-          className="group mb-10 inline-flex items-center gap-2 text-sm text-ink-dim transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-          Back to work
-        </Link>
+    <>
+      <header className={`grid gap-x-20 gap-y-12 px-5 py-14 md:px-10 lg:grid-cols-2 lg:py-20 ${fieldForProject(project.id)}`}>
+        <div>
+          <h1 className="condensed text-[clamp(3.25rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.02em]">{project.title}</h1>
+          <p className="mt-5 max-w-[38ch] text-[clamp(1.4rem,2vw,1.875rem)] font-semibold leading-[1.22]">{project.subtitle}</p>
+          {Figure && <div className="mt-6">{intro}</div>}
+        </div>
+        {Figure ? <Figure /> : <div>{intro}</div>}
+      </header>
 
-        <h1 className="text-4xl font-light lowercase leading-none tracking-[-0.03em] text-ink sm:text-5xl">{project.title}</h1>
-        <p className="mt-2 text-lg text-ink-dim">
-          {project.subtitle} · {CATEGORIES.find((c) => c.id === project.category)?.label ?? project.category}
-        </p>
-
-        <p className="mt-6 max-w-xl leading-relaxed text-ink-dim">{project.description}</p>
-
-        {project.demoUrl && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink"
-          >
-            View source on GitHub
-            <ArrowUpRight className="h-4 w-4 text-ink-faint transition-colors group-hover:text-accent" />
-          </a>
-        )}
-
-        {(project.records || project.pageUrl) && (
-          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            {project.pageUrl && (
-              <a href={project.pageUrl} target="_blank" rel="noopener noreferrer" className={recordLink}>
-                project page
-              </a>
-            )}
-            {project.records?.decisions && (
-              <a href={project.records.decisions} target="_blank" rel="noopener noreferrer" className={recordLink}>
-                decision records
-              </a>
-            )}
-            {project.records?.limitations && (
-              <a href={project.records.limitations} target="_blank" rel="noopener noreferrer" className={recordLink}>
-                limitations
-              </a>
-            )}
-          </p>
-        )}
-
+      <div className="px-5 pb-28 pt-16 md:px-10">
         {project.id === 'rootcause' && (
-          <div className="mt-14">
-            <h2 className="text-xl font-medium lowercase text-ink">results</h2>
+          <section className="mb-16 max-w-4xl">
+            <h2 className={h2}>Results</h2>
             <RootcauseResults />
-            <Link
-              href="/writing/rootcause-benchmark/"
-              className="mt-6 inline-flex text-sm font-medium text-ink underline decoration-accent-dim underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-            >
-              Read the write-up
-            </Link>
-          </div>
+            <Link href="/writing/rootcause-benchmark/" className="link mt-6 inline-block text-lg font-bold">Read the write-up</Link>
+          </section>
         )}
+        <ProjectDemo id={project.id} />
 
         {project.flightLog && (
-          <div className="mt-14 space-y-8">
-            <h2 className="text-xl font-medium lowercase text-ink">how it was built</h2>
+          <section className="grid gap-x-20 gap-y-12 lg:grid-cols-2">
             <div>
-              <h3 className="mb-2 text-sm font-medium lowercase text-ink-faint">Problem</h3>
-              <p className="max-w-xl leading-relaxed text-ink-dim">{project.flightLog.problem}</p>
+              <h2 className={h2}>Problem</h2>
+              <p className="mt-3 max-w-[65ch] text-lg leading-relaxed">{project.flightLog.problem}</p>
+              <h2 className={`${h2} mt-12`}>Outcome</h2>
+              <p className="mt-3 max-w-[65ch] text-lg leading-relaxed">{project.flightLog.outcome}</p>
             </div>
             <div>
-              <h3 className="mb-2 text-sm font-medium lowercase text-ink-faint">Decisions</h3>
-              <ul className="space-y-2.5">
-                {project.flightLog.decisions.map((decision, index) => (
-                  <li key={index} className="flex items-start gap-2.5 max-w-xl leading-relaxed text-ink-dim">
-                    <span className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-ink-faint" />
-                    {decision}
-                  </li>
+              <h2 className={h2}>Decisions</h2>
+              <ul className="mt-3 max-w-[65ch] space-y-4 text-lg leading-relaxed">
+                {project.flightLog.decisions.map((d) => (
+                  <li key={d}>{d}</li>
                 ))}
               </ul>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm font-medium lowercase text-ink-faint">Outcome</h3>
-              <p className="max-w-xl leading-relaxed text-ink-dim">{project.flightLog.outcome}</p>
-            </div>
-          </div>
+          </section>
         )}
 
-        <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2">
+        <section className="mt-16 grid gap-x-20 gap-y-12 border-t-2 border-black pt-8 lg:grid-cols-2">
           <div>
-            <h3 className="mb-3 text-sm font-medium lowercase text-ink-faint">Key features</h3>
-            <ul className="space-y-2.5">
-              {project.keyFeatures.map((feature, index) => (
-                <li key={index} className="flex items-start gap-2.5 leading-relaxed text-ink-dim">
-                  <span className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-ink-faint" />
-                  {feature}
-                </li>
+            <h2 className={h2}>What it does</h2>
+            <ul className="mt-3 max-w-[65ch] space-y-4 text-lg leading-relaxed">
+              {project.keyFeatures.map((f) => (
+                <li key={f}>{f}</li>
               ))}
             </ul>
           </div>
-
-          <div className="space-y-8">
-            <div>
-              <h3 className="mb-2 text-sm font-medium lowercase text-ink-faint">Impact</h3>
-              <p className="leading-relaxed text-ink-dim">{project.impact}</p>
-            </div>
-            <div>
-              <h3 className="mb-2 text-sm font-medium lowercase text-ink-faint">Tech stack</h3>
-              <p className="leading-relaxed text-ink-dim">{project.techStack.join(', ')}</p>
-            </div>
+          <div>
+            <h2 className={h2}>What changes</h2>
+            <p className="mt-3 max-w-[65ch] text-lg leading-relaxed">{project.impact}</p>
+            <h2 className={`${h2} mt-12`}>Built with</h2>
+            <p className="mt-3 text-lg leading-relaxed">{project.techStack.join(', ')}</p>
           </div>
-        </div>
-
-        <div className="mt-14">
-          <h3 className="mb-2 text-lg font-medium lowercase text-ink">interested in something like this?</h3>
-          <Link
-            href="/#contact"
-            className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-ink"
-          >
-            Get in touch
-          </Link>
-        </div>
+        </section>
       </div>
-    </div>
+    </>
   )
 }

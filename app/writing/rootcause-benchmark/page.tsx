@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 import { RootcauseResults } from '@/components/RootcauseResults'
 
 const title = 'The benchmark that didn\'t pick a winner'
@@ -15,8 +13,7 @@ export const metadata: Metadata = {
 }
 
 const REPO = 'https://github.com/OrenSegal/rootcause'
-const linkClass =
-  'text-ink underline decoration-accent-dim underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
+const linkClass = 'link'
 
 // Every figure below comes from the rootcause README and its committed results/ files.
 const sections: { heading: string; paragraphs: string[] }[] = [
@@ -88,20 +85,12 @@ const sections: { heading: string; paragraphs: string[] }[] = [
 
 export default function RootcauseBenchmarkPage() {
   return (
-    <article className="min-h-screen px-4 pb-20 pt-24 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <Link
-          href="/"
-          className="group mb-10 inline-flex items-center gap-2 text-sm text-ink-dim transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-          Back home
-        </Link>
+    <article className="px-5 pb-28 pt-10 md:px-10">
+      <div className="max-w-[68ch]">
+        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">{title}</h1>
+        <p className="mt-3 text-base">rootcause · sweeps run 2026-10-15</p>
 
-        <h1 className="text-3xl font-medium leading-[1.15] text-ink sm:text-4xl">{title}</h1>
-        <p className="mt-3 font-mono text-xs text-ink-faint">rootcause · sweeps run 2026-10-15</p>
-
-        <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-dim">
+        <div className="mt-8 space-y-5 text-lg leading-relaxed">
           <p>
             I built{' '}
             <a href={REPO} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -118,9 +107,9 @@ export default function RootcauseBenchmarkPage() {
         {sections.map((section, i) => (
           <section key={i} className={section.heading ? 'mt-12' : 'mt-8'}>
             {section.heading && (
-              <h2 className="mb-4 text-2xl font-medium text-ink">{section.heading}</h2>
+              <h2 className="mb-4 text-2xl font-bold">{section.heading}</h2>
             )}
-            <div className="space-y-5 text-lg leading-relaxed text-ink-dim">
+            <div className="space-y-5 text-lg leading-relaxed">
               {section.paragraphs.map((p, j) => (
                 <p key={j}>{p}</p>
               ))}
@@ -129,7 +118,7 @@ export default function RootcauseBenchmarkPage() {
           </section>
         ))}
 
-        <div className="mt-14 border-t border-line pt-8 text-sm leading-relaxed text-ink-dim">
+        <div className="mt-14 border-t-2 border-black pt-8 text-base leading-relaxed">
           <p>
             The repo keeps what this post leaves out:{' '}
             <a href={`${REPO}#limitations`} target="_blank" rel="noopener noreferrer" className={linkClass}>
