@@ -11,8 +11,8 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="px-4 py-10 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+    <footer className="py-10">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
         <p className="font-mono text-xs lowercase text-ink-faint">
           © {currentYear} oren segal · brooklyn, ny · orange marks a struck value, nothing else
         </p>

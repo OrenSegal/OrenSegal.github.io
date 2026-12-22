@@ -64,8 +64,8 @@ const link = 'text-ink underline decoration-accent-dim underline-offset-4 transi
 
 export default function About() {
   return (
-    <section id="about" className="px-4 pt-24 sm:px-6 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="about" className="pt-24 sm:pt-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-[16vw] font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink sm:text-8xl">
           about
         </h2>

@@ -42,7 +42,7 @@ export function StruckStack() {
                 <span className="min-w-[11rem] flex-1 text-sm">{r.label}</span>
                 <span className="flex gap-4 whitespace-nowrap font-mono text-xs tabular">
                   <span>
-                    {r.pass}% <span className="opacity-70">({r.low}-{r.high})</span>
+                    {r.pass}% ({r.low}-{r.high})
                   </span>
                   <span>${r.cost.toFixed(4)}</span>
                 </span>

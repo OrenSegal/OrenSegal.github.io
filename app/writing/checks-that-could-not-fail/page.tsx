@@ -32,7 +32,7 @@ const cases: { heading: string; pr: { label: string; href: string }; paragraphs:
     pr: { label: 'cited#1', href: `${GH}/cited/pull/1` },
     paragraphs: [
       'cited re-fetches every page an LLM cites and flags claims the page does not support. A claim about a funding round that never happened scored as a near match, because most of its words were on the page. The words that made it false, the amount and the name, were the ones the fuzzy match forgave.',
-      'Numbers and names in a claim now have to appear on the page. On cited\'s own 29-claim benchmark it catches 10 of 15 unsupported claims; swapped ordinary words still get through, and the README says so.',
+      'Numbers and names in a claim now have to appear on the page. On cited\'s own 29-claim benchmark it catches 11 of 15 unsupported claims and also flags 6 of 14 supported ones; swapped ordinary words still get through, and the README says so.',
     ],
   },
   {

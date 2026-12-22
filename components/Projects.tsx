@@ -49,8 +49,8 @@ const inline = 'text-ink underline decoration-accent-dim underline-offset-4 tran
 export default function Projects() {
   const wall = WALL.map(byId)
   return (
-    <section id="work" className="px-4 pt-24 sm:px-6 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="work" className="pt-24 sm:pt-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-[16vw] font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink sm:text-8xl">
           work
         </h2>

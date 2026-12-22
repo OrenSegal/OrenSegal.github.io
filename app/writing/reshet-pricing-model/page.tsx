@@ -46,7 +46,7 @@ const sections: { heading: string; paragraphs: string[] }[] = [
   {
     heading: 'The same pattern, a second time',
     paragraphs: [
-      'I replaced 70+ weekly Excel reports with Python and SQL pipelines, adopted across the network and its news company, and mentored four junior analysts so the pipelines had owners. QlikView was the reporting layer on top of the pipelines. I ran the pipelines alongside the Excel reports and reconciled the differences before the cutover. The 70 hours a week saved is the analysts\' own estimate of time before and after, not tracked hours.',
+      'I replaced 70+ weekly Excel reports with Python and SQL pipelines, adopted across the network and its news company, and mentored four analysts through the rollout. QlikView was the reporting layer on top of the pipelines. I ran the pipelines alongside the Excel reports and reconciled the differences before the cutover. The 70 hours a week saved is the analysts\' own estimate of time before and after, not tracked hours.',
     ],
   },
   {
@@ -70,7 +70,7 @@ export default function ReshetPricingModelPage() {
         </Link>
 
         <h1 className="text-3xl font-medium leading-[1.15] text-ink sm:text-4xl">{title}</h1>
-        <p className="mt-3 font-mono text-xs text-ink-faint">Reshet 13 · Senior Data Analyst · 2018-2023</p>
+        <p className="mt-3 font-mono text-xs text-ink-faint">Reshet 13 · 2018-2023 · Senior Data Analyst for most of it</p>
 
         {sections.map((section) => (
           <section key={section.heading} className="mt-12">

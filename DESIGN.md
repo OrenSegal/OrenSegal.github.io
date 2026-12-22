@@ -1,6 +1,6 @@
 ---
 name: Oren Segal Portfolio
-description: Metro typographic tiles on pure black. Giant light lowercase headlines cropped off the right edge, flat charcoal and cobalt tiles as the only doors, one sodium-orange strike for the chosen value, zero chrome.
+description: Metro typographic tiles on pure black. Giant light lowercase headlines, flat charcoal and cobalt tiles as the only doors, one sodium-orange strike for the chosen value, zero chrome.
 colors:
   panel: "#000000"
   panel-face: "#141414"
@@ -15,7 +15,7 @@ colors:
 typography:
   display:
     fontFamily: "Urbanist, sans-serif"
-    fontSize: "12.5vw"
+    fontSize: "min(12vw, 9rem)"
     fontWeight: 300
     lineHeight: 0.92
     letterSpacing: "-0.04em"
@@ -121,7 +121,7 @@ components:
 
 **Creative North Star: "The Type Is the Interface"**
 
-This system replaces the retired "Utility Cutaway" (spines, depth tags, green accent; do not resurrect its rules) with one world: Metro's typographic tiles. The ground is pure black (`panel`). Every section opens with a giant, light, lowercase Urbanist word set so large that on desktop the Hero headline runs off the right edge on purpose; the crop is the promise of a next pane. Beneath each word the content sits in flat charcoal tiles (`panel-face`) separated only by an 8px black gutter. There is no chrome: no borders, rules, gradients, box-shadows or blur on the home page. Grouping is adjacency.
+This system replaces the retired "Utility Cutaway" (spines, depth tags, green accent; do not resurrect its rules) with one world: Metro's typographic tiles. The ground is pure black (`panel`). Every section opens with a giant, light, lowercase Urbanist word; on desktop the Hero headline fills the container on one line and never crops, so the title always reads in full. Beneath each word the content sits in flat charcoal tiles (`panel-face`) separated only by an 8px black gutter. There is no chrome: no borders, rules, gradients, box-shadows or blur on the home page. Grouping is adjacency.
 
 The struck cathode stack lends exactly one discipline, the ghost/struck state. In the benchmark tile every one of the seven real settings is present as an unlit ghost (`ink-ghost`) and the cheapest-equal one is struck forward in sodium orange with the system's only glow. The same orange is the only live colour anywhere: the struck title of a hovered tile, hovered link, focus ring, selection, scrollbar thumb on hover, caret, and the positive mark in a tile's data demonstration. The footer states the rule in the page's own voice: "orange marks a struck value, nothing else." Transit cobalt (`field`) floods tiles only when the tile's content is Shelfie-derived (the Shelfie tile and the llm-gateway-kit tile); it is content, never decoration.
 
@@ -129,7 +129,7 @@ Mono is JetBrains Mono at 12px (11px inside a data demonstration) and marks mach
 
 **Key Characteristics:**
 - Pure black ground (`panel`), charcoal tiles (`panel-face`), one 8px gutter; no second structural device
-- Giant light lowercase headlines: `12.5vw` desktop / `19vw` two-line phone for the Hero; `6rem` desktop / `16vw` phone for section words; all at `line-height 0.92`, `-0.04em`
+- Giant light lowercase headlines: `min(12vw, 9rem)` desktop / `19vw` two-line phone for the Hero; `6rem` desktop / `16vw` phone for section words; all at `line-height 0.92`, `-0.04em`
 - Sodium orange (`accent`) is the only live colour and owns every struck state; the `.struck` text-shadow is the only glow
 - Transit cobalt (`field`) floods exactly two content tiles (Shelfie, llm-gateway-kit); no other tile is coloured at rest
 - Ghost/struck: all alternatives present at `ink-ghost`, the chosen one struck orange; hover lights a row, leave returns the chosen row
@@ -169,7 +169,7 @@ A black field with white ink at three alphas, one hot orange and one cold cobalt
 **Character:** Light Urbanist at giant sizes is the identity; the same face at 400 carries prose and at 500 carries lowercase actions. Mono is small and factual and never leads.
 
 ### Hierarchy
-- **Display** (300, `12.5vw` desktop single line / `19vw` two lines on phones, `0.92`, `-0.04em`, lowercase): the Hero headline "applied ai engineer". On desktop it is `white-space: nowrap` inside an `overflow-hidden` section so the last letters crop off the right edge at 1280-1600 wide.
+- **Display** (300, `min(12vw, 9rem)` desktop single line / `19vw` two lines on phones, `0.92`, `-0.04em`, lowercase): the Hero headline "applied ai engineer". On desktop it is `white-space: nowrap` and sized to fit the `max-w-6xl` container.
 - **Headline** (300, `6rem` from `sm` / `16vw` below, `0.92`, `-0.04em`, lowercase): the section words "work", "about", "contact".
 - **Struck Figure** (300, `7rem` desktop / `5.5rem` phone, `1`, `-0.04em`, `.struck`): the `25x` in the benchmark tile; the unit "x" is `0.55em`.
 - **Tile Title** (300, wide tiles `2.25rem`-`3rem`, standard tiles `1.875rem`-`2.25rem`, `1`, `-0.03em`, lowercase): the project name on every live tile, "shelfie", "all repos", and the ProjectDetail h1. On a live tile it goes `accent` with the glow on hover or focus-visible.
@@ -185,7 +185,7 @@ A black field with white ink at three alphas, one hot orange and one cold cobalt
 
 ## Layout
 
-One container, `max-w-6xl` (1152px) centred with `px-4 sm:px-6` gutters, carries nav, every home section and the footer. Read pages (ProjectDetail, both writing pages) narrow to `max-w-2xl` (672px). The nav is a fixed `h-16` bar in `panel/95`; the Hero starts at `pt-24 sm:pt-32` beneath it and every following section repeats that top rhythm (`pt-24 sm:pt-32`), Contact adding `pb-24`. The footer is `py-10`.
+One container, `max-w-6xl` (1152px) centred with `px-4 sm:px-6` gutters inside it, carries nav, every home section and the footer, so they share one left edge. Read pages (ProjectDetail, both writing pages) narrow to `max-w-2xl` (672px). The nav is a fixed `h-16` bar in `panel/95`; the Hero starts at `pt-24 sm:pt-32` beneath it and every following section repeats that top rhythm (`pt-24 sm:pt-32`), Contact adding `pb-24`. The footer is `py-10`.
 
 Tiles sit in a CSS grid with an 8px gap (`gap-2`) and no outer border. Hero: `md:grid-cols-2`, the struck stack and the Shelfie tile side by side, both `h-full`. Work: `md:grid-cols-4` with `grid-auto-flow: dense`; live tiles carry no fixed aspect ratio, rows size to content, a featured project spans two columns (`md:col-span-2`) and carries the data demonstration where one exists, and the "all repos" tile (`min-h-[14rem]`) closes the wall. About: two `md:col-span-2` tiles (prose, toolkit). Contact: four `md:aspect-[3/2]` tiles. Below `md` (768px) Hero, Work and About collapse to a single column; Contact keeps two columns of square tiles on phones. Tile padding is `p-4 sm:p-5` on live and contact tiles and `p-5 sm:p-6` on the Hero and About tiles. Inside a live tile the foot is pushed down with `mt-auto pt-5`; the verified strip is absolutely positioned over the meta line so the swap changes nothing in the flow.
 
@@ -236,7 +236,7 @@ A `<table>` with mono `ink-faint` headers, body rows in `ink-dim`, a `panel-face
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open every home-page section with one giant light lowercase word (`6rem` desktop / `16vw` phone, `0.92`, `-0.04em`) and keep the Hero headline at `12.5vw` nowrap so it crops off the right edge on desktop.
+- **Do** open every home-page section with one giant light lowercase word (`6rem` desktop / `16vw` phone, `0.92`, `-0.04em`) and keep the Hero headline on one line at `min(12vw, 9rem)` so the whole title shows on desktop.
 - **Do** build every new home-page surface as a flat `panel-face` tile in the `gap-2` grid, `p-4 sm:p-5` or `p-5 sm:p-6`, sized to its content, with the title at the top, a blurb at `mt-2`, the foot pushed down with `mt-auto`, and the mono figure as the last line.
 - **Do** spend orange only on struck states: hover, focus, selection, the chosen value of a visible set, and the positive mark in a figure whose alternatives are ghosts.
 - **Do** show every alternative as an `ink-ghost` row or cell when presenting a chosen value, and return the chosen row to lit on mouse-leave or blur-out.

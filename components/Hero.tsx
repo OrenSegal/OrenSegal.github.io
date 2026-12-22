@@ -7,8 +7,8 @@ export default function Hero() {
   return (
     <section className="overflow-hidden pt-24 sm:pt-32">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        {/* The headline runs off the right edge on purpose: the next pane is promised, Metro-style. */}
-        <h1 className="animate-glide font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink text-[19vw] sm:whitespace-nowrap sm:text-[12.5vw]">
+        {/* One line from sm up, sized so the whole title fits the container. */}
+        <h1 className="animate-glide font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink text-[19vw] sm:whitespace-nowrap sm:text-[min(12vw,9rem)]">
           applied ai engineer
         </h1>
 
