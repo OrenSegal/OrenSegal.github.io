@@ -1,39 +1,11 @@
-import { Mail } from 'lucide-react'
-import { Github, Linkedin } from './BrandIcons'
-
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
-
-  const socialLinks = [
-    { name: 'GitHub', href: 'https://github.com/OrenSegal', icon: Github },
-    { name: 'LinkedIn', href: 'https://linkedin.com/in/oren-segal', icon: Linkedin },
-    { name: 'Email', href: 'mailto:orenssegal@gmail.com', icon: Mail },
-  ]
-
   return (
-    <footer className="py-10">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-        <p className="font-mono text-xs lowercase text-ink-faint">
-          © {currentYear} oren segal · brooklyn, ny · orange marks a struck value, nothing else
-        </p>
-        <div className="flex gap-5">
-          {socialLinks.map((link) => {
-            const Icon = link.icon
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ink-faint transition-colors hover:text-accent"
-                aria-label={link.name}
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            )
-          })}
-        </div>
-      </div>
+    <footer className="flex flex-wrap justify-between gap-x-8 gap-y-2 bg-black px-5 py-8 text-base text-white md:px-10">
+      <p>© {new Date().getFullYear()} Oren Segal, Brooklyn, NY</p>
+      <p className="flex gap-x-6">
+        <a className="link" href="https://github.com/OrenSegal">GitHub</a>
+        <a className="link" href="https://linkedin.com/in/oren-segal">LinkedIn</a>
+      </p>
     </footer>
   )
 }

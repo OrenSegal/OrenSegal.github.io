@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 
 const title = "Three checks that passed when they shouldn't have"
 const description =
@@ -14,8 +13,7 @@ export const metadata: Metadata = {
 }
 
 const GH = 'https://github.com/OrenSegal'
-const linkClass =
-  'text-ink underline decoration-accent-dim underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
+const linkClass = 'link'
 
 // Each case is described in the linked pull request; nothing here goes beyond it.
 const cases: { heading: string; pr: { label: string; href: string }; paragraphs: string[] }[] = [
@@ -47,20 +45,12 @@ const cases: { heading: string; pr: { label: string; href: string }; paragraphs:
 
 export default function ChecksPage() {
   return (
-    <article className="min-h-screen px-4 pb-20 pt-24 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <Link
-          href="/"
-          className="group mb-10 inline-flex items-center gap-2 text-sm text-ink-dim transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-          Back home
-        </Link>
+    <article className="px-5 pb-28 pt-10 md:px-10">
+      <div className="max-w-[68ch]">
+        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">{title}</h1>
+        <p className="mt-3 text-base">scoped · cited · signal-scout</p>
 
-        <h1 className="text-3xl font-medium leading-[1.15] text-ink sm:text-4xl">{title}</h1>
-        <p className="mt-3 font-mono text-xs text-ink-faint">scoped · cited · signal-scout</p>
-
-        <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-dim">
+        <div className="mt-8 space-y-5 text-lg leading-relaxed">
           <p>
             A green check means one of two things: the code works, or the check cannot see the problem. These are
             three times it was the second, all in my own repos, all caught after the check had been passing for a
@@ -70,13 +60,13 @@ export default function ChecksPage() {
 
         {cases.map((c) => (
           <section key={c.heading} className="mt-12">
-            <h2 className="mb-1 text-2xl font-medium text-ink">{c.heading}</h2>
-            <p className="mb-4 font-mono text-xs">
+            <h2 className="mb-1 text-2xl font-bold">{c.heading}</h2>
+            <p className="mb-4 text-base">
               <a href={c.pr.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 {c.pr.label}
               </a>
             </p>
-            <div className="space-y-5 text-lg leading-relaxed text-ink-dim">
+            <div className="space-y-5 text-lg leading-relaxed">
               {c.paragraphs.map((p, j) => (
                 <p key={j}>{p}</p>
               ))}
@@ -85,8 +75,8 @@ export default function ChecksPage() {
         ))}
 
         <section className="mt-12">
-          <h2 className="mb-4 text-2xl font-medium text-ink">The rule</h2>
-          <div className="space-y-5 text-lg leading-relaxed text-ink-dim">
+          <h2 className="mb-4 text-2xl font-bold">The rule</h2>
+          <div className="space-y-5 text-lg leading-relaxed">
             <p>
               Before I trust a check, I make it fail once. For code that means a planted bug that has to turn CI red.
               For prompts and evals it means{' '}

@@ -1,18 +1,15 @@
 import type { Metadata } from 'next'
-import { Urbanist, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
-import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 
-const urbanist = Urbanist({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+// Self-hosted, so a build never waits on Google Fonts. Archivo's width axis sets
+// the condensed names and the normal text from one file.
+const archivo = localFont({
+  src: './fonts/archivo.woff2',
+  weight: '100 900',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
   variable: '--font-sans',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
 })
 
 export const metadata: Metadata = {
@@ -58,16 +55,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`dark ${urbanist.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans bg-panel min-h-screen">
+    <html lang="en" className={archivo.variable}>
+      <body className="font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <Navigation />
-        <main className="min-h-screen">
-          {children}
-        </main>
+        {children}
         <Footer />
       </body>
     </html>

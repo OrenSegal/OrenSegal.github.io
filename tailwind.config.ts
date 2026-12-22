@@ -1,48 +1,25 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './lib/**/*.ts'],
   theme: {
     extend: {
       colors: {
-        panel: {
-          DEFAULT: '#000000',
-          face: '#141414',
+        // The seven bars, close to the broadcast 75% values and tuned for text contrast.
+        bar: {
+          grey: '#c4c4c0',
+          yellow: '#e8d400',
+          cyan: '#1cc4ca',
+          green: '#22b14c',
+          magenta: '#b81fae',
+          red: '#cc1420',
+          blue: '#1a17b8',
         },
-        line: '#1f1f1f',
-        ink: {
-          DEFAULT: '#ffffff',
-          dim: 'rgba(255,255,255,0.72)',
-          faint: 'rgba(255,255,255,0.48)', // lowest alpha that clears 4.5:1 on #000 and #141414
-          ghost: 'rgba(255,255,255,0.5)',
-        },
-        accent: {
-          DEFAULT: '#ff8c1a',
-          dim: '#b35f12',
-        },
-        field: '#1b3ac4',
+        // The one color a color-bar signal never contains. It marks a fault, and what you can press to make one.
+        fault: '#ff8c1a',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'sans-serif'],
-        mono: ['var(--font-mono)', 'monospace'],
-      },
-      animation: {
-        rise: 'rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both',
-        glide: 'glide 900ms cubic-bezier(0.16, 1, 0.3, 1) both',
-      },
-      keyframes: {
-        rise: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        glide: {
-          '0%': { transform: 'translateX(48px)' },
-          '100%': { transform: 'translateX(0)' },
-        },
       },
     },
   },

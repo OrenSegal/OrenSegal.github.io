@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 
 const title = 'Getting a pricing model adopted at Reshet 13'
 const description =
@@ -59,23 +57,15 @@ const sections: { heading: string; paragraphs: string[] }[] = [
 
 export default function ReshetPricingModelPage() {
   return (
-    <article className="min-h-screen px-4 pb-20 pt-24 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <Link
-          href="/"
-          className="group mb-10 inline-flex items-center gap-2 text-sm text-ink-dim transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-          Back home
-        </Link>
-
-        <h1 className="text-3xl font-medium leading-[1.15] text-ink sm:text-4xl">{title}</h1>
-        <p className="mt-3 font-mono text-xs text-ink-faint">Reshet 13 · 2018-2023 · Senior Data Analyst for most of it</p>
+    <article className="px-5 pb-28 pt-10 md:px-10">
+      <div className="max-w-[68ch]">
+        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">{title}</h1>
+        <p className="mt-3 text-base">Reshet 13 · 2018-2023 · Senior Data Analyst for most of it</p>
 
         {sections.map((section) => (
           <section key={section.heading} className="mt-12">
-            <h2 className="mb-4 text-2xl font-medium text-ink">{section.heading}</h2>
-            <div className="space-y-5 text-lg leading-relaxed text-ink-dim">
+            <h2 className="mb-4 text-2xl font-bold">{section.heading}</h2>
+            <div className="space-y-5 text-lg leading-relaxed">
               {section.paragraphs.map((p, j) => (
                 <p key={j}>{p}</p>
               ))}

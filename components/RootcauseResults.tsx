@@ -8,16 +8,16 @@ const pct = (v: number) => ((v - AXIS_MIN) / (AXIS_MAX - AXIS_MIN)) * 100
 export function RootcauseResults() {
   return (
     <figure className="mt-10">
-      <figcaption className="mb-5 max-w-xl text-sm leading-relaxed text-ink-dim">
+      <figcaption className="mb-5 max-w-[65ch] text-base leading-relaxed">
         Pass rate with 95% interval (incidents resampled, each incident&apos;s
         runs kept together), and cost per solved incident, for each setting. 75 runs per setting (25 incidents, three runs each), 525
         in total. The shaded band marks 77-84%, the range every point falls in.
-        Orange marks the cheapest setting; no other was detectably more accurate.
+        Magenta marks the cheapest setting; no other was detectably more accurate.
       </figcaption>
 
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full border-collapse text-base">
         <thead>
-          <tr className="font-mono text-xs text-ink-faint">
+          <tr className="text-base">
             <th scope="col" className="pb-2 pr-3 text-left font-normal">setting</th>
             <th scope="col" className="pb-2 pr-3 text-left font-normal">
               pass rate, {AXIS_MIN}% to {AXIS_MAX}%
@@ -28,7 +28,7 @@ export function RootcauseResults() {
         <tbody>
           {ROWS.map((r, i) => (
             <tr key={r.label} className="align-middle">
-              <th scope="row" className="py-2.5 pr-3 text-left font-normal text-ink-dim">
+              <th scope="row" className="py-2.5 pr-3 text-left font-normal">
                 {r.label}
               </th>
               <td className="w-[38%] py-2.5 pr-3">
@@ -38,30 +38,30 @@ export function RootcauseResults() {
                   aria-hidden="true"
                 >
                   <span
-                    className="absolute inset-y-0 bg-panel-face"
+                    className="absolute inset-y-0 bg-bar-grey"
                     style={{ left: `${pct(77)}%`, width: `${pct(84) - pct(77)}%` }}
                   />
                   <span
-                    className="absolute top-1/2 h-px -translate-y-1/2 bg-ink-dim"
+                    className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-black"
                     style={{ left: `${pct(r.low)}%`, width: `${pct(r.high) - pct(r.low)}%` }}
                   />
                   <span
-                    className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${i === CHOSEN_INDEX ? 'bg-accent' : 'bg-ink'}`}
+                    className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${i === CHOSEN_INDEX ? 'bg-bar-magenta' : 'bg-black'}`}
                     style={{ left: `${pct(r.pass)}%` }}
                   />
                 </div>
-                <span className="mt-1 block font-mono text-xs tabular text-ink-faint">
+                <span className="mt-1 block text-base tabular">
                   {r.pass}% ({r.low}-{r.high})
                 </span>
               </td>
               <td className="py-2.5">
                 <div className="h-2" aria-hidden="true" title={`${r.label}: $${r.cost.toFixed(4)} per solved incident`}>
                   <div
-                    className="h-2 min-w-[2px] rounded-r-sm bg-ink-faint"
+                    className="h-2 min-w-[2px] bg-black"
                     style={{ width: `${(r.cost / COST_MAX) * 100}%` }}
                   />
                 </div>
-                <span className="mt-1 block font-mono text-xs tabular text-ink-faint">
+                <span className="mt-1 block text-base tabular">
                   ${r.cost.toFixed(4)}
                 </span>
               </td>
@@ -70,13 +70,13 @@ export function RootcauseResults() {
         </tbody>
       </table>
 
-      <p className="mt-4 text-xs leading-relaxed text-ink-faint">
+      <p className="mt-4 text-base leading-relaxed">
         Source:{' '}
         <a
           href={RESULTS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-accent-dim underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
+          className="link"
         >
           rootcause results/sweeps/models-and-retrieval-2026-10-15
         </a>

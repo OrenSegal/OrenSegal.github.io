@@ -1,30 +1,26 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { PageShell } from '@/components/PageShell'
 
 export const metadata: Metadata = {
   title: 'Not found | Oren Segal',
   robots: { index: false },
 }
 
-const action = 'text-sm font-medium lowercase text-ink transition-colors hover:text-accent'
-
 export default function NotFound() {
   return (
-    <section className="flex min-h-screen flex-col justify-center overflow-hidden pt-16">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <p className="font-mono text-xs tabular text-ink-faint">404</p>
-        <h1 className="mt-4 font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink text-[16vw] sm:text-8xl">
-          not found
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-ink-dim">
+    <PageShell>
+      <div className="px-5 pb-28 pt-10 md:px-10">
+        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">Not found</h1>
+        <p className="mt-6 max-w-[62ch] text-lg">
           Nothing lives at this address. The work and the writing are one click away.
         </p>
-        <nav aria-label="recovery" className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/" className={action}>home</Link>
-          <Link href="/#work" className={action}>work</Link>
-          <Link href="/writing/" className={action}>writing</Link>
-        </nav>
+        <p className="mt-6 flex gap-x-6 text-lg font-bold">
+          <Link href="/" className="link">Home</Link>
+          <Link href="/projects/" className="link">Projects</Link>
+          <Link href="/writing/" className="link">Writing</Link>
+        </p>
       </div>
-    </section>
+    </PageShell>
   )
 }

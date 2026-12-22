@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
-import { projects } from '@/lib/projects'
+import { CATEGORIES, projects } from '@/lib/projects'
 
 const title = 'Projects | Oren Segal'
 const description = `All ${projects.length} projects, ${projects.filter((p) => p.demoUrl).length} of them with a public repo.`
@@ -15,29 +14,23 @@ export const metadata: Metadata = {
 
 export default function ProjectsIndex() {
   return (
-    <div className="min-h-screen pb-20 pt-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Link
-          href="/#work"
-          className="group mb-10 inline-flex items-center gap-2 text-sm text-ink-dim transition-colors hover:text-accent"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-          back to work
-        </Link>
-
-        <h1 className="text-[16vw] font-light lowercase leading-[0.92] tracking-[-0.04em] text-ink sm:text-8xl">projects</h1>
-
-        <ul className="mt-10 grid grid-cols-1 gap-2 md:grid-cols-2">
-          {projects.map((p) => (
-            <li key={p.id}>
-              <Link href={`/projects/${p.id}/`} className="tile flex h-full flex-col bg-panel-face p-5 sm:p-6">
-                <h2 className="tile-title text-2xl font-medium leading-tight text-ink sm:text-3xl">{p.title}</h2>
-                <p className="mt-2 max-w-xl leading-relaxed text-ink-dim">{p.blurb}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="px-5 pb-28 pt-10 md:px-10">
+      <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">Projects</h1>
+      {CATEGORIES.map((category) => (
+        <section key={category.id} className="mt-14 grid gap-x-16 gap-y-4 border-t-2 border-black pt-6 lg:grid-cols-[1fr_3fr]">
+          <h2 className="text-2xl font-bold">{category.label}</h2>
+          <ul className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {projects.filter((p) => p.category === category.id).map((p) => (
+              <li key={p.id}>
+                <h3 className="text-2xl font-bold">
+                  <Link href={`/projects/${p.id}/`} className="link">{p.title}</Link>
+                </h3>
+                <p className="mt-2 max-w-[60ch] text-lg leading-relaxed">{p.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }
