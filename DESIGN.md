@@ -79,11 +79,11 @@ The work sorts into four kinds, and each one shows its evidence in the form that
 
 Each one stands for something in the work. None is decoration.
 
-1. **The mark: an estimate with its range.** A dot on a line between two end caps. It is the logo in the bar, the favicon, the line under "trust" in the first headline, and the figure that grades the visitor. Every number Oren publishes comes with one.
-2. **The seal.** A hatched strip closes each answer until a call is registered, and the card then stamps the time: "registered 14:32:07". This is pre-registration. The rule goes on paper before the result does.
-3. **The record.** Six squares, spaced by kind of work. Blue means the visitor called what was measured, yellow means they did not, hatched means they opened the answer without calling it, which counts for nothing.
+1. **The mark: an estimate with its range.** A dot on a line between two end caps. It is the logo in the bar, the favicon, the line under "trust" in the first headline, and the figure that grades the visitor. Every number Oren publishes comes with one. Once the visitor has made a call, the dot in the bar's logo and in the tab's icon sits at their own rate, on every page, until they reload.
+2. **The seal.** A hatched strip closes each answer until a call is registered, and the card then stamps the time: "registered 14:32:07". This is pre-registration. The rule goes on paper before the result does. While a choice is under the pointer or the keyboard, the seal reads it back: "Register “A sixth”?".
+3. **The record.** Six squares, spaced by kind of work. Blue means the visitor called what was measured, yellow means they did not, hatched means they opened the answer without calling it, which counts for nothing. Under the last call the record is printed in full as a run report, the form the evals work uses: one row a call (right, missed, no call, sealed), each row a link back to its card, the tally under a rule.
 4. **The four signs** above, one per kind of work.
-5. **The empty range.** The 404 page draws the mark with no dot: n = 0, nothing measured.
+5. **The empty range.** The mark with no dot: n = 0, nothing measured (`components/EmptyRange.tsx`). It is drawn on the 404 page with the address that was asked for, in search when nothing matches, and in the record when every answer was opened without a call.
 
 ## Rules
 
@@ -93,7 +93,7 @@ Each one stands for something in the work. None is decoration.
 4. **Blue (`accent`) means measured.** The measured choice, the bar or band the call is about, the dot in the mark, the highlighted lines in a code excerpt, links on hover and focus. Nothing decorative is blue.
 5. **Yellow (`mark`) means the visitor.** Their call when it missed, and text selection. Nothing else.
 6. **Evidence is the published thing.** A chart plots published numbers, and where only a ratio is public it says what it is set against. A run report repeats the repo's own rows. Code is copied line for line from a named commit, keeps the file's line numbers and links to those lines. Every value is also printed as text.
-7. **The visitor's grade is computed, not written.** The range is a Wilson interval on their calls. Chance is the mean of one over the number of choices on the calls they made. The sentence under it follows from the two.
+7. **The visitor's grade is computed, not written.** The range is a Wilson interval on their calls. Chance is the mean of one over the number of choices on the calls they made. The sentence under it follows from the two. The baseline can also be run: a button sends 1,000 random guessers through the calls the visitor made, draws how many got each score, and counts those who did as well or better. Each press is a new sample, and the page says so.
 8. **Shelfie's measurements are held back** until the app is finished. The role and what was built stay; figures do not. `check-calls.mjs` fails the build if a Shelfie call returns before its `HELD` list is emptied.
 9. **Mono is for code and measurement.** Code, file paths, a run report, a timestamp, a tick on a scale. Words that are only labels are set in the sans.
 
@@ -101,7 +101,7 @@ Each one stands for something in the work. None is decoration.
 
 - **Bar** (`components/Nav.tsx`): the mark and name, five section links, search, theme switch, resume. Sticky on every page. The link for the section being read is underlined in blue. Search opens with Cmd+K, Ctrl+K or `/`.
 - **First screen**: the positioning sentence on the left with the name in the paragraph under it. On the right, the four kinds of work as an index: sign, name, one line, and how many calls and projects sit under it. Each row jumps to that kind's calls.
-- **Calls**: grouped under a heavy rule and a heading per kind of work. The visitor's record stays in view in the left margin on a wide screen, and as a bar pinned to the bottom on a small one. Each call is a raised panel. The full-stack call runs its code at full width under the text; the other three put the evidence beside it.
+- **Calls**: grouped under a heavy rule and a heading per kind of work. The visitor's record stays in view in the left margin on a wide screen, and as a bar pinned to the bottom on a small one. The bar jumps to the full record under the last call: the run report on the left, the baseline run on the right, and a link that emails the record. A small screen reads the verdict sentence there. Each call is a raised panel. The full-stack call runs its code at full width under the text; the other three put the evidence beside it.
 - **Sections**: a hairline above, the title in the left margin where it stays in view, the content in the main column. No section numbers and no small label above a heading. Lists are ruled rows, not cards. Only the six calls sit on raised panels, because they are the only things to press.
 - **Toolkit**: each entry is the path it opens in its repo, in mono, because it is a file.
 - **Inner pages**: the same bar, column and type. A project's breadcrumb carries its kind and sign. A project with a figure shows it in a raised panel beside its header.
@@ -120,8 +120,10 @@ Every motion answers a press or marks a state change. Nothing loops and nothing 
 
 - **Curves.** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for anything that enters or opens. Ease-in-out for something already on screen that moves to a new place. Nothing eases in, nothing bounces.
 - **A press.** Buttons and choices scale to 0.97 while held, over 160ms.
-- **A call opening**, the one authored moment: the seal folds and the panel grows (0.4s), the headline, answer, figure, limit and links rise 8px out of a 4px blur at 0, 50, 70, 90 and 120ms (0.3s each), then the bars are revealed from the left with a clip (0.5s, 60ms apart). Closing takes 0.2s.
-- **The record.** A square fades in from 90%. The dot and band move to the new rate and range with transforms, 0.3s.
+- **A call opening**, the one authored moment: the seal folds and the panel grows (0.4s), the headline, answer, figure, limit and links rise 8px out of a 4px blur at 0, 50, 70, 90 and 120ms (0.3s each), then the bars are revealed from the left with a clip (0.5s, 60ms apart). Closing takes 0.2s. It plays for a call opened on this visit to the page; a record carried back from a project page is drawn already open.
+- **The record.** A square fades in from 90%. The dot and band move to the new rate and range with transforms, 0.3s, and so does the dot in the bar's logo.
+- **The stamp.** The registered time comes down on the card from 135%, 0.22s.
+- **A baseline run.** Its bars are revealed from the left when the button is pressed, 0.5s, 40ms apart, and again on every press.
 - **The first headline.** The range under "trust" is revealed once, then its dot lands.
 - **Search does not animate.** It opens from the keyboard, often.
 - **Theme.** The new theme wipes out in a circle from the switch, where the browser supports view transitions.

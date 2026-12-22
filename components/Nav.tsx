@@ -4,6 +4,15 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Search, SunMoon } from 'lucide-react'
 import { Mark } from '@/components/Mark'
+import { EmptyRange } from '@/components/EmptyRange'
+import { SHOWN, useRecord } from '@/lib/record'
+
+// The tab's icon is the mark too: the drawing in app/icon.svg, with the dot at `at`.
+const icon = (at: number) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0c0d10" d="M0 0h32v32H0z"/><path stroke="#eceef2" stroke-width="2.5" stroke-linecap="square" d="M5 11v10M27 11v10M5 16h22"/><circle cx="${10 + at * 12}" cy="16" r="5" fill="#8ea2ff"/></svg>`,
+  )}`
+let shippedIcon: string | undefined
 
 export type PaletteItem = { label: string; hint: string; href: string }
 
@@ -44,6 +53,18 @@ export default function Nav({ items }: { items: PaletteItem[] }) {
   const [query, setQuery] = useState('')
   const [at, setAt] = useState(0)
   const [here, setHere] = useState('')
+
+  // Once the visitor has made a call, the dot in the mark sits at their own rate, here
+  // and in the tab's icon.
+  const made = Object.values(useRecord()).filter((e) => e.choice !== SHOWN)
+  const right = made.filter((e) => e.hit).length
+  const rate = made.length ? right / made.length : undefined
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]')
+    if (!link) return
+    shippedIcon ??= link.href
+    link.href = rate === undefined ? shippedIcon : icon(rate)
+  }, [rate])
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   const found = items.filter((item) => words.every((w) => `${item.label} ${item.hint}`.toLowerCase().includes(w)))
@@ -100,8 +121,8 @@ export default function Nav({ items }: { items: PaletteItem[] }) {
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur">
         <div className="wrap flex h-14 items-center justify-between gap-4">
-          <Link href="/" className="display flex items-center gap-2.5 text-[1.375rem]">
-            <Mark className="h-3 w-7" />
+          <Link href="/" title={made.length ? `Your record: ${right} of ${made.length}` : undefined} className="display flex items-center gap-2.5 text-[1.375rem]">
+            <Mark className="h-3 w-7" at={rate} />
             Oren Segal
           </Link>
           <nav aria-label="Sections" className="hidden gap-x-6 text-[0.9375rem] md:flex">
@@ -168,7 +189,12 @@ export default function Nav({ items }: { items: PaletteItem[] }) {
               </button>
             </li>
           ))}
-          {found.length === 0 && <li className="px-5 py-3 text-ink2">Nothing matches that.</li>}
+          {found.length === 0 && (
+            <li className="px-5 py-3 text-ink2">
+              Nothing matches that.
+              <EmptyRange className="mt-3 max-w-[12rem]" />
+            </li>
+          )}
         </ul>
       </dialog>
     </>
