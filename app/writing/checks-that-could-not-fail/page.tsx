@@ -45,10 +45,13 @@ const cases: { heading: string; pr: { label: string; href: string }; paragraphs:
 
 export default function ChecksPage() {
   return (
-    <article className="px-5 pb-28 pt-10 md:px-10">
-      <div className="max-w-[68ch]">
-        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">{title}</h1>
-        <p className="mt-3 text-base">scoped · cited · signal-scout</p>
+    <article className="article wrap pb-28 pt-12 lg:pt-16">
+      <div className="mx-auto max-w-[68ch]">
+        <p className="label">
+          <Link href="/writing/" className="hover:text-ink">Writing</Link>
+        </p>
+        <h1 className="page-title mt-4">{title}</h1>
+        <p className="label mt-5">scoped · cited · signal-scout</p>
 
         <div className="mt-8 space-y-5 text-lg leading-relaxed">
           <p>
@@ -60,8 +63,8 @@ export default function ChecksPage() {
 
         {cases.map((c) => (
           <section key={c.heading} className="mt-12">
-            <h2 className="mb-1 text-2xl font-bold">{c.heading}</h2>
-            <p className="mb-4 text-base">
+            <h2 className="!mb-1">{c.heading}</h2>
+            <p className="mb-4 text-base text-ink2">
               <a href={c.pr.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 {c.pr.label}
               </a>
@@ -75,7 +78,7 @@ export default function ChecksPage() {
         ))}
 
         <section className="mt-12">
-          <h2 className="mb-4 text-2xl font-bold">The rule</h2>
+          <h2 className="mb-4">The rule</h2>
           <div className="space-y-5 text-lg leading-relaxed">
             <p>
               Before I trust a check, I make it fail once. For code that means a planted bug that has to turn CI red.

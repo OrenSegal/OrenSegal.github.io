@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { RootcauseResults } from '@/components/RootcauseResults'
 
 const title = 'The benchmark that didn\'t pick a winner'
@@ -85,10 +86,13 @@ const sections: { heading: string; paragraphs: string[] }[] = [
 
 export default function RootcauseBenchmarkPage() {
   return (
-    <article className="px-5 pb-28 pt-10 md:px-10">
-      <div className="max-w-[68ch]">
-        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">{title}</h1>
-        <p className="mt-3 text-base">rootcause · sweeps run 2026-10-15</p>
+    <article className="article wrap pb-28 pt-12 lg:pt-16">
+      <div className="mx-auto max-w-[68ch]">
+        <p className="label">
+          <Link href="/writing/" className="hover:text-ink">Writing</Link>
+        </p>
+        <h1 className="page-title mt-4">{title}</h1>
+        <p className="label mt-5">rootcause · sweeps run 2026-10-15</p>
 
         <div className="mt-8 space-y-5 text-lg leading-relaxed">
           <p>
@@ -107,7 +111,7 @@ export default function RootcauseBenchmarkPage() {
         {sections.map((section, i) => (
           <section key={i} className={section.heading ? 'mt-12' : 'mt-8'}>
             {section.heading && (
-              <h2 className="mb-4 text-2xl font-bold">{section.heading}</h2>
+              <h2 className="mb-4">{section.heading}</h2>
             )}
             <div className="space-y-5 text-lg leading-relaxed">
               {section.paragraphs.map((p, j) => (
@@ -118,7 +122,7 @@ export default function RootcauseBenchmarkPage() {
           </section>
         ))}
 
-        <div className="mt-14 border-t-2 border-black pt-8 text-base leading-relaxed">
+        <div className="mt-14 border-t border-rule pt-8 text-base leading-relaxed">
           <p>
             The repo keeps what this post leaves out:{' '}
             <a href={`${REPO}#limitations`} target="_blank" rel="noopener noreferrer" className={linkClass}>

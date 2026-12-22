@@ -1,76 +1,106 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:00:00Z",
-  "title": "Design System: Oren Segal Portfolio, Color Bars",
+  "generatedAt": "2026-12-22T00:00:00Z",
+  "title": "Design System: Oren Segal Portfolio, Make the call",
   "extensions": {
     "colorMeta": {
-      "bar-grey": {
-        "role": "primary",
-        "displayName": "Bar Grey",
-        "canonical": "#c4c4c0"
-      },
-      "bar-yellow": {
-        "role": "primary",
-        "displayName": "Bar Yellow",
-        "canonical": "#e8d400"
-      },
-      "bar-cyan": {
-        "role": "primary",
-        "displayName": "Bar Cyan",
-        "canonical": "#1cc4ca"
-      },
-      "bar-green": {
-        "role": "primary",
-        "displayName": "Bar Green",
-        "canonical": "#22b14c"
-      },
-      "bar-magenta": {
-        "role": "primary",
-        "displayName": "Bar Magenta",
-        "canonical": "#b81fae"
-      },
-      "bar-red": {
-        "role": "primary",
-        "displayName": "Bar Red",
-        "canonical": "#cc1420"
-      },
-      "bar-blue": {
-        "role": "primary",
-        "displayName": "Bar Blue",
-        "canonical": "#1a17b8"
-      },
-      "black": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Black",
-        "canonical": "#000000"
+        "displayName": "Paper",
+        "canonical": "#f7f5ef"
       },
-      "white": {
+      "raised": {
         "role": "neutral",
-        "displayName": "White",
-        "canonical": "#ffffff"
+        "displayName": "Raised",
+        "canonical": "#fffefa"
       },
-      "fault": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16150f"
+      },
+      "ink2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#5c5950"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#dbd6c9"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Measured Blue",
+        "canonical": "#1f3ad6"
+      },
+      "mark": {
         "role": "secondary",
-        "displayName": "Fault Orange",
-        "canonical": "#ff8c1a"
+        "displayName": "Guess Yellow",
+        "canonical": "#f7d55c"
+      },
+      "neutral": {
+        "role": "neutral",
+        "displayName": "Comparison Grey",
+        "canonical": "#aaa597"
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper, dark",
+        "canonical": "#10100f"
+      },
+      "raised-dark": {
+        "role": "neutral",
+        "displayName": "Raised, dark",
+        "canonical": "#191917"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink, dark",
+        "canonical": "#eeece5"
+      },
+      "ink2-dark": {
+        "role": "neutral",
+        "displayName": "Ink 2, dark",
+        "canonical": "#a6a398"
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule, dark",
+        "canonical": "#32312d"
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Measured Blue, dark",
+        "canonical": "#93a5ff"
+      },
+      "mark-dark": {
+        "role": "secondary",
+        "displayName": "Guess Yellow, dark",
+        "canonical": "#e0b028"
+      },
+      "neutral-dark": {
+        "role": "neutral",
+        "displayName": "Comparison Grey, dark",
+        "canonical": "#68655c"
       }
     },
     "typographyMeta": {
-      "name": {
-        "displayName": "Name",
-        "purpose": "Section names and page titles, condensed."
+      "display": {
+        "displayName": "Display",
+        "purpose": "The positioning sentence, page titles and measured headlines."
       },
-      "claim": {
-        "displayName": "Claim",
-        "purpose": "The one sentence a section stands on."
+      "question": {
+        "displayName": "Question",
+        "purpose": "The question each call asks."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Limits, prose and links."
+        "purpose": "Answers, limits, prose and links."
       },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Figure captions and labels."
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section numbers, dates, units and tags, in mono capitals."
       }
     }
   }

@@ -33,8 +33,8 @@ Deployed as a static export (Next.js 14 App Router, `output: 'export'`) to GitHu
 
 - Name: Oren Segal.
 - Target title/framing: "Applied AI Engineer", not "AI & Data Science." Open to applied AI, forward deployed and data science roles, full-time or contract, New York or remote, US permanent resident (no sponsorship needed).
-- Lead proof: rootcause benchmark (525 runs, seven model and effort settings: cost per solved incident varied 25x; pass rates 77-84% with no detected difference, though the design detects only gaps above about 13-19 points between model tiers), written up at `/writing/rootcause-benchmark/`.
-- Visual identity is the color-bar system documented in `DESIGN.md` (seven broadcast bars, one claim each beside its data, orange only for a planted fault), built 2026-12-21. The Metro tiles, the "Utility Cutaway" spines and the gradient/glassmorphism page are retired and stay anti-references.
+- Lead proof: rootcause's model cascade on 117 held-out real CI failures (95% balanced accuracy against 97% for the strongest model alone, at about one sixth of the estimated cost, read in replay), the first call on the home page. The earlier 525-run benchmark stays written up at `/writing/rootcause-benchmark/`.
+- Visual identity is the "Make the call" system documented in `DESIGN.md` (six questions the visitor answers before the measured result opens, editorial serif on warm paper, blue only for what was measured, yellow only for the visitor's guess), built 2026-12-22. The color bars, the Metro tiles, the "Utility Cutaway" spines and the gradient/glassmorphism page are retired and stay anti-references.
 
 ## Evidence on Hand
 
@@ -53,7 +53,7 @@ Real shipped projects, sourced from `lib/projects.ts` (each has a real public Gi
 - `deuce` — post-merge cleanup for agent worktrees
 - `ny-noise`, `nyc-congestion-pricing-dbt`, `ab-test-dbt`, `nyc-business-survival` — studies on public data, each ending in a stated answer or forecast; figures come from each repo's README
 
-The home page is seven claims from `lib/claims.json`, each beside a figure in `components/Evidence.tsx`: rootcause's cost spread, Reshet's per-ad revenue, Shelfie's replay, litmus's 12 mutants, KashCash's back-test, the ny-noise map and the congestion toll. A button makes one claim false and the visitor finds it. Contact, About, writing, the other projects and the toolkit follow on black. Project pages carry the live GitHub Actions badge, the last-push date and, where the repo publishes one, a small figure. `/writing/` indexes the posts. Shelfie is pre-launch (no outside testers yet; shelfie.food). A resume is served at `/resume.pdf`. No testimonials, press, or case-study metrics exist and none should be invented. Contact: `orenssegal@gmail.com`, `github.com/OrenSegal`, `linkedin.com/in/oren-segal`.
+The home page is six calls from `lib/calls.json`, each a question with two to four choices, the measured answer, its limit and a figure in `components/Figures.tsx`: rootcause's cascade cost, litmus's 12 mutants, Reshet's per-ad revenue, KashCash's back-test, Shelfie's replay and the congestion toll. The visitor picks before a card opens, and a score counts the calls they got right. Open-source work, experience (taken from the resume), writing, the toolkit and contact follow. Project pages carry the live GitHub Actions badge, the last-push date and, where the repo publishes one, a small figure. `/writing/` indexes the posts. Shelfie is pre-launch (no outside testers yet; shelfie.food). A resume is served at `/resume.pdf`. No testimonials, press, or case-study metrics exist and none should be invented. Contact: `orenssegal@gmail.com`, `github.com/OrenSegal`, `linkedin.com/in/oren-segal`.
 
 ## Product Principles
 

@@ -1,4 +1,4 @@
-# One-off generator for public/ny-noise.svg, the dot map on the home page.
+# One-off generator for public/ny-noise.svg, the dot map on the ny-noise project page.
 # Input is the published web/public/data/cells.json from github.com/OrenSegal/ny-noise:
 # one dot per ~250 m hex cell, sized by its count of noise complaints over the window.
 # Run: uv run --no-project --with h3 python scripts/generate-noise-map.py <cells.json>
