@@ -8,16 +8,16 @@ const pct = (v: number) => ((v - AXIS_MIN) / (AXIS_MAX - AXIS_MIN)) * 100
 export function RootcauseResults() {
   return (
     <figure className="mt-10">
-      <figcaption className="mb-5 max-w-[65ch] text-base leading-relaxed">
+      <figcaption className="mb-5 max-w-[65ch] text-base leading-relaxed text-ink2">
         Pass rate with 95% interval (incidents resampled, each incident&apos;s
         runs kept together), and cost per solved incident, for each setting. 75 runs per setting (25 incidents, three runs each), 525
         in total. The shaded band marks 77-84%, the range every point falls in.
-        Magenta marks the cheapest setting; no other was detectably more accurate.
+        Blue marks the cheapest setting; no other was detectably more accurate.
       </figcaption>
 
       <table className="w-full border-collapse text-base">
         <thead>
-          <tr className="text-base">
+          <tr className="label">
             <th scope="col" className="pb-2 pr-3 text-left font-normal">setting</th>
             <th scope="col" className="pb-2 pr-3 text-left font-normal">
               pass rate, {AXIS_MIN}% to {AXIS_MAX}%
@@ -27,7 +27,7 @@ export function RootcauseResults() {
         </thead>
         <tbody>
           {ROWS.map((r, i) => (
-            <tr key={r.label} className="align-middle">
+            <tr key={r.label} className="border-t border-rule align-middle">
               <th scope="row" className="py-2.5 pr-3 text-left font-normal">
                 {r.label}
               </th>
@@ -38,15 +38,15 @@ export function RootcauseResults() {
                   aria-hidden="true"
                 >
                   <span
-                    className="absolute inset-y-0 bg-bar-grey"
+                    className="absolute inset-y-0 bg-rule"
                     style={{ left: `${pct(77)}%`, width: `${pct(84) - pct(77)}%` }}
                   />
                   <span
-                    className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-black"
+                    className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-ink"
                     style={{ left: `${pct(r.low)}%`, width: `${pct(r.high) - pct(r.low)}%` }}
                   />
                   <span
-                    className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${i === CHOSEN_INDEX ? 'bg-bar-magenta' : 'bg-black'}`}
+                    className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper ${i === CHOSEN_INDEX ? 'bg-accent' : 'bg-ink'}`}
                     style={{ left: `${pct(r.pass)}%` }}
                   />
                 </div>
@@ -57,7 +57,7 @@ export function RootcauseResults() {
               <td className="py-2.5">
                 <div className="h-2" aria-hidden="true" title={`${r.label}: $${r.cost.toFixed(4)} per solved incident`}>
                   <div
-                    className="h-2 min-w-[2px] bg-black"
+                    className={`h-2 min-w-[2px] rounded-r ${i === CHOSEN_INDEX ? 'bg-accent' : 'bg-neutral'}`}
                     style={{ width: `${(r.cost / COST_MAX) * 100}%` }}
                   />
                 </div>
@@ -70,7 +70,7 @@ export function RootcauseResults() {
         </tbody>
       </table>
 
-      <p className="mt-4 text-base leading-relaxed">
+      <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-ink2">
         Source:{' '}
         <a
           href={RESULTS_URL}

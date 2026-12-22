@@ -2,52 +2,305 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light is the default. Dark is its own set of steps, not an inversion. */
 :root {
   color-scheme: light;
+  --paper: 243 244 246;
+  --raised: 255 255 255;
+  --ink: 12 13 16;
+  --ink2: 84 89 100;
+  --rule: 209 212 218;
+  --accent: 28 60 240;
+  --accent-ink: 255 255 255;
+  --mark: 255 214 64;
+  --mark-ink: 12 13 16;
+  --neutral: 160 165 176;
+  /* Fast out of the gate, long settle. Used for everything that enters or opens. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: 11 12 14;
+    --raised: 19 21 25;
+    --ink: 236 238 242;
+    --ink2: 154 160 171;
+    --rule: 44 47 54;
+    --accent: 142 162 255;
+    --accent-ink: 11 12 14;
+    --mark: 242 194 48;
+    --mark-ink: 11 12 14;
+    --neutral: 96 101 112;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: 11 12 14;
+  --raised: 19 21 25;
+  --ink: 236 238 242;
+  --ink2: 154 160 171;
+  --rule: 44 47 54;
+  --accent: 142 162 255;
+  --accent-ink: 11 12 14;
+  --mark: 242 194 48;
+  --mark-ink: 11 12 14;
+  --neutral: 96 101 112;
 }
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #000 #c4c4c0;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: #fff;
-  color: #000;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+
+html {
+  caret-color: rgb(var(--accent));
+  scrollbar-color: rgb(var(--neutral)) rgb(var(--paper));
 }
 
 ::selection {
-  background: #ff8c1a;
-  color: #000;
+  background: rgb(var(--mark));
+  color: rgb(var(--mark-ink));
 }
 
 :focus-visible {
-  outline: 4px solid currentColor;
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 @layer components {
-  .condensed {
-    font-stretch: 70%;
+  .wrap {
+    @apply mx-auto w-full max-w-[72rem] px-5 md:px-8;
+  }
+
+  /* Headlines, page titles and large figures: Bricolage, narrowed. */
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-stretch: 84%;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  /* The question a call asks, and subtitles: the same face, lighter and a little wider. */
+  .question {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-stretch: 92%;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  /* A quiet line of words: a breadcrumb, a date, a note. */
+  .label {
+    @apply text-sm leading-normal text-ink2;
+  }
+
+  /* Mono is for code, file paths and measured values (a time, a tick on a scale).
+     Nothing else on the site is set in it. */
+  .mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-stretch: 80%;
+    @apply text-[0.75rem] leading-normal;
   }
 
   .link {
-    @apply underline decoration-2 underline-offset-4;
+    @apply underline decoration-rule decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-accent;
   }
 
-  .link:hover {
-    text-decoration-thickness: 4px;
+  .btn {
+    @apply inline-flex h-11 items-center gap-2 border border-rule bg-raised px-4 text-base font-medium hover:border-ink;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
+  }
+
+  /* A press should feel like one. */
+  .btn:active,
+  .choice:not([aria-disabled='true']):active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    @apply border-ink bg-ink text-paper hover:border-accent hover:bg-accent hover:text-accent-ink;
+  }
+
+  .page-title {
+    @apply display text-balance text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.98];
+  }
+
+  .h2 {
+    @apply display text-[1.75rem] leading-tight;
+  }
+
+  .body {
+    @apply max-w-[65ch] text-lg leading-relaxed;
+  }
+
+  /* A long read: the three posts. */
+  .article h2 {
+    @apply display mb-4 text-[1.75rem] leading-tight;
+  }
+
+  /* Drafting hatch: something is here and not yet open. */
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, rgb(var(--rule)) 0 1px, transparent 1px 7px);
   }
 }
 
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---- The six calls ----
+   Without JavaScript every answer is on the page and the choices are not. With it, an
+   answer stays sealed until its card is opened. Opening is the one authored moment on
+   the site: the seal folds, the panel grows, the text settles out of a blur, the bars
+   draw. Closing is quicker than opening. */
+.call-answer,
+.call-seal {
+  display: grid;
+  transition: grid-template-rows 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+
+.call-answer > *,
+.call-seal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.call-answer {
+  grid-template-rows: 1fr;
+}
+
+.call-seal {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+html:not(.js) .call-choices,
+html:not(.js) .call-tools,
+html:not(.js) .call-record {
+  display: none;
+}
+
+html.js .call:not([data-open]) .call-answer {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+html.js .call:not([data-open]) .call-seal {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+html.js .call[data-open] .call-answer {
+  transition: grid-template-rows 0.4s var(--ease-out), visibility 0s;
+}
+
+.choice {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-out);
+}
+
+/* The visitor's range moves to its new place. On-screen movement eases both ways. */
+.slide {
+  transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.call[data-open] .rise {
+  animation: rise 0.3s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0ms) + 120ms);
+}
+
+.call[data-open] .bar {
+  animation: draw 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 280ms);
+}
+
+.pop {
+  animation: pop 0.16s var(--ease-out) both;
+}
+
+/* The range under "trust" in the first headline draws once, on load. */
+.trust-line {
+  animation: draw 0.6s var(--ease-out) 0.3s both;
+}
+
+.trust-dot {
+  animation: pop 0.2s var(--ease-out) 0.8s both;
+}
+
+/* Search opens from the keyboard, many times a visit, so it does not animate. */
+
+/* The theme switch wipes out from the button, drawn in components/Nav.tsx. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Reduced motion keeps the fades that say something changed and drops the movement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .call-answer,
+  .call-seal,
+  html.js .call[data-open] .call-answer,
+  .slide {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .call[data-open] .rise,
+  .pop,
+  .trust-dot {
+    animation: fade 0.2s ease both;
+  }
+
+  .call[data-open] .bar,
+  .trust-line {
+    animation: none;
+  }
+
+  .btn:active,
+  .choice:not([aria-disabled='true']):active {
+    transform: none;
   }
 }

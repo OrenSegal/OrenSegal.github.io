@@ -21,13 +21,16 @@ lucide-react icons.
 
 ```
 app/                    routes (home, 404, /projects, /projects/[id], /writing and its posts)
-components/ColorBars.tsx  the home page and its find-the-fault game
-components/Evidence.tsx the figure beside each claim, with its source
-lib/claims.json         the seven claims, the false version of each, and its stated limit
+components/Calls.tsx    the six calls on the home page: pick an answer, then see what was measured
+components/Figures.tsx  the evidence behind each call: a diagram, a run report, a chart or the code
+lib/themes.ts           the four kinds of work (AI, evals, data, full stack) and which project sits where
+components/Nav.tsx      the bar on every page, the search (Cmd+K) and the theme switch
+lib/calls.json          the six questions, their choices, the measured answer and its stated limit
+lib/profile.ts          experience (kept in step with public/resume.pdf), the toolkit and the stack
 lib/projects.ts         project data, the single source of truth for the project list
 lib/project-stats.json  star counts and last-push dates, refreshed by scripts/fetch-github-stats.mjs at prebuild
 lib/rootcause-results.ts the seven benchmark settings, copied from the rootcause sweep summary
-scripts/check-claims.mjs fails the build if a false claim is in the exported page
+scripts/check-calls.mjs fails the build if an answer or its limit is missing from the exported page
 scripts/generate-noise-map.py draws public/ny-noise.svg from the ny-noise repo's published cells
 ```
 
@@ -42,5 +45,5 @@ every push to `main`.
 
 ## License
 
-Code is MIT (see [LICENSE](LICENSE)). The Archivo font is under the SIL Open Font
-License (see [app/fonts/archivo-OFL.txt](app/fonts/archivo-OFL.txt)).
+Code is MIT (see [LICENSE](LICENSE)). The Bricolage Grotesque, Hanken Grotesk and Martian Mono fonts are
+under the SIL Open Font License (see the `-OFL.txt` files in [app/fonts](app/fonts)).

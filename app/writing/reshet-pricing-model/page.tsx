@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 const title = 'Getting a pricing model adopted at Reshet 13'
 const description =
@@ -57,14 +58,17 @@ const sections: { heading: string; paragraphs: string[] }[] = [
 
 export default function ReshetPricingModelPage() {
   return (
-    <article className="px-5 pb-28 pt-10 md:px-10">
-      <div className="max-w-[68ch]">
-        <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">{title}</h1>
-        <p className="mt-3 text-base">Reshet 13 · 2018-2023 · Senior Data Analyst for most of it</p>
+    <article className="article wrap pb-28 pt-12 lg:pt-16">
+      <div className="mx-auto max-w-[68ch]">
+        <p className="label">
+          <Link href="/writing/" className="hover:text-ink">Writing</Link>
+        </p>
+        <h1 className="page-title mt-4">{title}</h1>
+        <p className="label mt-5">Reshet 13 · 2018-2023 · Senior Data Analyst for most of it</p>
 
         {sections.map((section) => (
           <section key={section.heading} className="mt-12">
-            <h2 className="mb-4 text-2xl font-bold">{section.heading}</h2>
+            <h2 className="mb-4">{section.heading}</h2>
             <div className="space-y-5 text-lg leading-relaxed">
               {section.paragraphs.map((p, j) => (
                 <p key={j}>{p}</p>

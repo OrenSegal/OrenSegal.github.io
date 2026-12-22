@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 
 export default function WritingIndex() {
   return (
-    <div className="px-5 pb-28 pt-10 md:px-10">
-      <h1 className="condensed text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">Writing</h1>
-      <ul className="mt-10 border-b-2 border-black">
+    <div className="wrap pb-28 pt-12 lg:pt-16">
+      <h1 className="page-title">Writing</h1>
+      <ul className="mt-10 border-b border-rule">
         {posts.map((post) => (
-          <li key={post.href} className="grid gap-x-16 gap-y-3 border-t-2 border-black py-8 lg:grid-cols-2">
-            <h2 className="text-balance text-3xl font-bold leading-tight">
-              <Link href={post.href} className="link">{post.title}</Link>
+          <li key={post.href} className="grid gap-x-10 gap-y-3 border-t border-rule py-8 md:grid-cols-[4fr_7fr]">
+            <h2 className="text-balance display text-[1.75rem] leading-tight">
+              <Link href={post.href} className="hover:text-accent">{post.title}</Link>
             </h2>
             <p className="max-w-[62ch] text-lg leading-relaxed">{post.summary}</p>
           </li>

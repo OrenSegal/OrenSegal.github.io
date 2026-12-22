@@ -1,0 +1,158 @@
+[
+  {
+    "id": "rootcause",
+    "project": "rootcause",
+    "topic": "Which model",
+    "name": "rootcause",
+    "question": "My agent reads a failed CI run and says whether the pull request broke it. On 117 real failures it had never seen, the strongest model alone scores 97%. A small model that calls the strongest only on flagged cases scores 95%. What does the second setup cost?",
+    "choices": [
+      "Half as much",
+      "A third",
+      "A sixth",
+      "A twentieth"
+    ],
+    "correct": 2,
+    "headline": "A sixth of the cost",
+    "answer": "The cascade scored 95% balanced accuracy against 97% for the strongest model alone, at about one sixth of its estimated cost per solved case.",
+    "limit": "Replayed on the 117 held-out builds after an audit had read them, so this reading is exploratory. The version I registered in advance scored 91% at about one eleventh of the cost.",
+    "links": [
+      {
+        "label": "How it was built",
+        "href": "/projects/rootcause/"
+      },
+      {
+        "label": "The 117 real builds",
+        "href": "https://github.com/OrenSegal/rootcause/blob/main/docs/ci-benchmark.md"
+      }
+    ],
+    "theme": "ai"
+  },
+  {
+    "id": "orchestrator",
+    "project": "rootcause",
+    "topic": "One agent or several",
+    "name": "rootcause",
+    "question": "I ran the same incident investigation two ways on the same model: one agent, and an orchestrator handing the work to workers. Accuracy showed no detectable difference. What did splitting the work do to the cost per solved incident?",
+    "choices": [
+      "Cut it by a third",
+      "About the same",
+      "Doubled it",
+      "Tripled it"
+    ],
+    "correct": 3,
+    "headline": "About three times the cost",
+    "answer": "The orchestrator with workers cost $0.3745 per solved incident against $0.1149 for a single agent, and took about twice as long. Rebuilt in LangGraph, the comparison came out the same way.",
+    "limit": "300 runs on one model, Opus 5.5 at high effort. The design would not have detected an accuracy gap under about 12 to 15 points, so a smaller difference either way is not ruled out.",
+    "links": [
+      {
+        "label": "Read the benchmark",
+        "href": "/writing/rootcause-benchmark/"
+      },
+      {
+        "label": "The result tables",
+        "href": "https://github.com/OrenSegal/rootcause/blob/main/docs/results.md"
+      }
+    ],
+    "theme": "ai"
+  },
+  {
+    "id": "litmus",
+    "project": "litmus",
+    "topic": "Can the evals fail",
+    "name": "litmus",
+    "question": "My agent's eval suite was green. I broke the agent's instructions 12 ways, one at a time, and ran the suite against each broken copy. How many did it catch?",
+    "choices": [
+      "None",
+      "4",
+      "9",
+      "All 12"
+    ],
+    "correct": 0,
+    "headline": "None of the 12",
+    "answer": "Eleven broken copies passed and one would not start. No scenario depended on any single instruction, so the suite could not catch a regression in one. litmus, my mutation tester for eval suites, runs this check.",
+    "limit": "One run per broken copy. A second suite, built to fix this, caught 2 of 14.",
+    "links": [
+      {
+        "label": "How litmus works",
+        "href": "/projects/litmus/"
+      },
+      {
+        "label": "The 12 results",
+        "href": "https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md"
+      }
+    ],
+    "theme": "evals"
+  },
+  {
+    "id": "reshet",
+    "topic": "Will the team use it",
+    "name": "Reshet 13",
+    "question": "A national TV network priced its ads by rule of thumb. I built a regression with the commercial team, and they began setting prices from it. What happened to revenue per ad in its first year?",
+    "choices": [
+      "It fell",
+      "About flat",
+      "Up 17%",
+      "Up 40%"
+    ],
+    "correct": 2,
+    "headline": "Up 17%",
+    "answer": "Per-ad revenue in FY2022, the model's first year, finished 17% above FY2021. The commercial team set prices from the model and rarely overrode them.",
+    "limit": "A before-and-after number with no holdout, so it cannot show how much of the rise the model caused.",
+    "links": [
+      {
+        "label": "Read the pricing case",
+        "href": "/writing/reshet-pricing-model/"
+      }
+    ],
+    "theme": "data"
+  },
+  {
+    "id": "kashcash",
+    "topic": "A rule or a model",
+    "name": "KashCash",
+    "question": "A consumer transactions business calls its at-risk accounts from a weekly list. Of the 70 largest sales drops, the rule in use had flagged 23. I tested two replacements. Which caught more?",
+    "choices": [
+      "Boosted trees",
+      "A one-line rule",
+      "No real difference"
+    ],
+    "correct": 1,
+    "headline": "The one-line rule",
+    "answer": "In back-tests the one-line rule caught 56 of the 70 largest drops. Boosted trees caught 47 and the rule in use caught 23. I recommended the rule over machine learning.",
+    "limit": "A back-test, not a live result. The data is private, so there is no repo to open.",
+    "links": [
+      {
+        "label": "Resume",
+        "href": "/resume.pdf"
+      }
+    ],
+    "theme": "data"
+  },
+  {
+    "id": "gateway",
+    "project": "llm-gateway-kit",
+    "theme": "code",
+    "topic": "A spend cap under load",
+    "name": "LLM Gateway Kit",
+    "question": "The first release of my Swift gateway had a daily spend cap and a passing test suite. It checked the total spent, made the call, then recorded the cost. Ten calls at $0.01 each start together against a $0.05 cap. Where does the day end?",
+    "choices": [
+      "$0.05, the cap held",
+      "$0.06, one slipped past",
+      "$0.10, all ten passed"
+    ],
+    "correct": 2,
+    "headline": "$0.10. All ten passed.",
+    "answer": "Every call read $0.00 spent and passed the check before any of them recorded a cost. The tests ran calls one at a time, so they stayed green. An audit found the race, not a user. I disclosed it in the next release and fixed it in the one after: a call now holds its estimate against the cap in one atomic step before it goes out.",
+    "limit": "The hold is an estimate, so a call that costs more than it reserved can still take spend past the cap by that difference. Holds are atomic only inside one store. The kit has not run against a real provider.",
+    "links": [
+      {
+        "label": "The decision record",
+        "href": "https://github.com/OrenSegal/llm-gateway-kit/blob/main/docs/decisions.md"
+      },
+      {
+        "label": "Limitations",
+        "href": "https://github.com/OrenSegal/llm-gateway-kit#limitations"
+      }
+    ]
+  }
+]
