@@ -242,18 +242,40 @@ html.js .call[data-open] .call-answer {
   }
 }
 
-.call[data-open] .rise {
+.call[data-fresh] .rise {
   animation: rise 0.3s var(--ease-out) both;
   animation-delay: calc(var(--d, 0ms) + 120ms);
 }
 
-.call[data-open] .bar {
+.call[data-fresh] .bar {
   animation: draw 0.5s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 60ms + 280ms);
 }
 
 .pop {
   animation: pop 0.16s var(--ease-out) both;
+}
+
+/* The time a call was registered comes down on the card like a stamp. */
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.stamp {
+  display: inline-block;
+}
+
+.call[data-fresh] .stamp {
+  animation: stamp 0.22s var(--ease-out) both;
+}
+
+/* A run of random guessers: its bars draw when the button is pressed. */
+.ran .bar {
+  animation: draw 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
 }
 
 /* The range under "trust" in the first headline draws once, on load. */
@@ -288,13 +310,15 @@ html.js .call[data-open] .call-answer {
     transition-delay: 0s;
   }
 
-  .call[data-open] .rise,
+  .call[data-fresh] .rise,
   .pop,
+  .call[data-fresh] .stamp,
   .trust-dot {
     animation: fade 0.2s ease both;
   }
 
-  .call[data-open] .bar,
+  .call[data-fresh] .bar,
+  .ran .bar,
   .trust-line {
     animation: none;
   }
